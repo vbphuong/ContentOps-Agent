@@ -1,0 +1,33 @@
+# Kênh kể chuyện ngắn gói gọn trong một cảm xúc (Sketch out feelings)
+id: sketch_feelings
+niche: kể chuyện đời thường ngắn để phác họa và gọi tên một cảm xúc
+audience: người trẻ thích chiêm nghiệm, đồng cảm với những cảm xúc khó nói thành lời
+platform: youtube_shorts
+style_profile: profiles/sketch_feelings.json
+formats: []        # Agent sẽ đề xuất 8-12 format ở Phase 2 (vd: mot_tu_mot_chuyen, doi_chieu_qua_khu, khoanh_khac_lang)
+voices:
+  narrator:
+    description: trầm ấm, chậm rãi, độc thoại kể chuyện
+    tts_voice_id: ""           # Điền voice ID khi chọn TTS API ở Phase 6
+  definition_male:
+    provider: viettel_ai
+    description: nam miền Bắc (Nam Khánh), rõ ràng, điềm tĩnh, đọc định nghĩa feeling
+    tts_voice_id: "hn-namkhanh"
+    speed: 0.9
+  definition_female:
+    provider: viettel_ai
+    description: nữ miền Bắc (Phương Trang), nhẹ nhàng, rõ ràng, đọc định nghĩa feeling
+    tts_voice_id: "hn-phuongtrang"
+    speed: 0.9
+  definition_selection: alternate   # alternate | random (chọn 1 trong 2 giọng nam/nữ mỗi video)
+  definition_include_english_word: false  # Không đọc từ tiếng Anh; chỉ đọc thuần Việt kiểu "Đây là cảm giác..."
+  pause_before_definition_sec: 0.6  # Khoảng lặng ngắn giữa phần kể và phần định nghĩa
+max_cost_per_video_usd: 0.50
+video_template:
+  opening:
+    duration_sec: 2.5          # Số giây hiện từ cảm xúc đầu video
+    background_blur: true      # Vẫn chạy cảnh mở đầu nhưng làm mờ
+    blur_strength: 18          # Mức độ mờ (dùng cho filter boxblur/gblur của ffmpeg)
+    show_title_word: true      # Hiện duy nhất từ cảm xúc (vd: "Nostalgia")
+    transition_to_clear: fade  # Chuyển từ nền mờ sang nền rõ
+

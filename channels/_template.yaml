@@ -1,0 +1,17 @@
+# Đổi tên file thành channels/<ten_kenh>.yaml
+id: ten_kenh
+niche: ""          # Ví dụ: giải mã vụ án hư cấu (tránh tài chính, sức khỏe, pháp lý)
+audience: ""       # Ví dụ: người thích suy luận
+platform: ""       # youtube_shorts | tiktok | reels
+style_profile: profiles/ten_kenh.json
+formats: []        # Bổ sung ở Phase 2
+voice: ""          # Mô tả giọng đọc TTS: ví dụ "trầm, chậm"
+max_cost_per_video_usd: 0.50
+video_template:
+  opening:
+    duration_sec: 0            # Đặt > 0 nếu muốn có đoạn mở đầu cố định
+    background_blur: false     # true nếu muốn làm mờ cảnh mở đầu
+    blur_strength: 0           # Mức độ mờ cho ffmpeg (boxblur/gblur)
+    show_title_word: false     # true nếu muốn hiện từ khóa chính ở đầu video
+    transition_to_clear: none  # none | fade
+

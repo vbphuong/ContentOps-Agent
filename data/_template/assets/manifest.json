@@ -1,0 +1,38 @@
+{
+  "channel": "ten_kenh",
+  "backgrounds": [
+    {
+      "file": "backgrounds/example.png",
+      "formats": [],
+      "license": "",
+      "credit": ""
+    }
+  ],
+  "broll": [
+    {
+      "file": "broll/example.mp4",
+      "group": "",
+      "duration_sec": 0,
+      "license": "",
+      "credit": ""
+    }
+  ],
+  "music": [
+    {
+      "file": "music/example.mp3",
+      "mood": "calm",
+      "duration_sec": 0,
+      "license": "",
+      "credit": ""
+    }
+  ],
+  "sfx": [
+    {
+      "file": "sfx/hook.wav",
+      "role": "audio_logo",
+      "duration_sec": 0,
+      "license": "",
+      "credit": ""
+    }
+  ]
+}

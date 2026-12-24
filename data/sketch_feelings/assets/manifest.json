@@ -1,0 +1,171 @@
+{
+  "channel": "sketch_feelings",
+  "backgrounds": [
+    {
+      "file": "backgrounds/background1.jpg",
+      "formats": [],
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "backgrounds/background2.jpg",
+      "formats": [],
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "backgrounds/background3.jpg",
+      "formats": [],
+      "license": "TODO",
+      "credit": ""
+    }
+  ],
+  "broll": [
+    {
+      "file": "broll/13392841_1080_1920_60fps.mp4",
+      "group": "ambient",
+      "duration_sec": 0.0,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "broll/14455474_1080_1920_60fps.mp4",
+      "group": "ambient",
+      "duration_sec": 0.0,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "broll/14494996_2160_3840_60fps.mp4",
+      "group": "ambient",
+      "duration_sec": 0.0,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "broll/17322152_1080_1920_60fps.mp4",
+      "group": "ambient",
+      "duration_sec": 0.0,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "broll/19050478-hd_1080_1920_60fps.mp4",
+      "group": "ambient",
+      "duration_sec": 0.0,
+      "license": "TODO",
+      "credit": ""
+    }
+  ],
+  "music": [
+    {
+      "file": "music/An Abyss of Sadness.mp3",
+      "mood": "calm_sad",
+      "duration_sec": 129.65,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "music/Comes and Goes.mp3",
+      "mood": "calm_sad",
+      "duration_sec": 122.11,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "music/Our Sad Regrets.mp3",
+      "mood": "calm_sad",
+      "duration_sec": 136.03,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "music/Timelessness.mp3",
+      "mood": "calm_sad",
+      "duration_sec": 132.67,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "music/Unraveled.mp3",
+      "mood": "calm_sad",
+      "duration_sec": 204.43,
+      "license": "TODO",
+      "credit": ""
+    }
+  ],
+  "sfx": [
+    {
+      "file": "sfx/whoosh_1.wav",
+      "role": "transition_whoosh",
+      "duration_sec": 2.35,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "sfx/whoosh_2.wav",
+      "role": "transition_whoosh",
+      "duration_sec": 3.55,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "sfx/whoosh_3.wav",
+      "role": "transition_whoosh",
+      "duration_sec": 2.05,
+      "license": "TODO",
+      "credit": ""
+    },
+    {
+      "file": "sfx/whoosh_4.wav",
+      "role": "transition_whoosh",
+      "duration_sec": 1.19,
+      "license": "TODO",
+      "credit": ""
+    }
+  ],
+  "voice_samples": [
+    {
+      "file": "voice_samples/definition_female_sample.mp3",
+      "role": "definition_female",
+      "duration_sec": 6.84,
+      "private": true
+    },
+    {
+      "file": "voice_samples/definition_male_sample.mp3",
+      "role": "definition_male",
+      "duration_sec": 6.69,
+      "private": true
+    },
+    {
+      "file": "voice_samples/narrative_sample_1.mp3",
+      "role": "narrator",
+      "duration_sec": 67.08,
+      "private": true
+    },
+    {
+      "file": "voice_samples/narrative_sample_2.mp3",
+      "role": "narrator",
+      "duration_sec": 51.72,
+      "private": true
+    },
+    {
+      "file": "voice_samples/narrative_sample_3.mp3",
+      "role": "narrator",
+      "duration_sec": 51.83,
+      "private": true
+    },
+    {
+      "file": "voice_samples/narrative_sample_4.mp3",
+      "role": "narrator",
+      "duration_sec": 59.06,
+      "private": true
+    },
+    {
+      "file": "voice_samples/narrative_sample_5.mp3",
+      "role": "narrator",
+      "duration_sec": 57.91,
+      "private": true
+    }
+  ]
+}
