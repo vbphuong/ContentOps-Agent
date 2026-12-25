@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import EvalTab from './EvalTab.jsx';
+import PipelineTab from './PipelineTab.jsx';
 
 const TABS = [
+  { id: 'pipeline', label: 'Script Pipeline' },
   { id: 'style', label: 'Style Profile' },
   { id: 'hooks', label: 'Hook Library' },
   { id: 'formats', label: 'Format Pool' },
@@ -597,6 +599,8 @@ export default function App() {
             ))}
           </div>
         )}
+
+        {tab === 'pipeline' && <PipelineTab channelId={channelId} notify={notify} />}
 
         {tab === 'eval' && <EvalTab channelId={channelId} notify={notify} />}
 

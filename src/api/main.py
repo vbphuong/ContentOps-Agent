@@ -9,8 +9,14 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from src.config import PROFILES_DIR, ROOT_DIR, list_channel_ids, load_channel_config, load_settings
-from src.db import DocumentRecord, StyleProfileRecord, get_session_factory, init_db
+from src.db import DocumentRecord, StyleProfileRecord, VideoRecord, get_session_factory, init_db
 from src.evals.run_eval import compute_eval_summary
+from src.graph.pipeline import (
+    get_pipeline_state,
+    list_pipeline_runs,
+    resume_pipeline,
+    start_pipeline,
+)
 from src.knowledge.distill import load_base_rules, save_profile_version
 from src.knowledge.retrieval import retrieve_similar_documents
 
@@ -297,3 +303,62 @@ def save_eval_rating(channel_id: str, payload: EvalRatingPayload) -> dict[str, A
 @app.get("/api/channels/{channel_id}/eval/summary")
 def get_eval_summary(channel_id: str) -> dict[str, Any]:
     return compute_eval_summary(channel_id)
+
+
+class ResumePipelinePayload(BaseModel):
+    payload: dict[str, Any]
+
+
+@app.get("/api/channels/{channel_id}/pipeline/runs")
+def api_list_pipeline_runs(channel_id: str) -> list[dict[str, Any]]:
+    return list_pipeline_runs(channel_id=channel_id)
+
+
+@app.post("/api/channels/{channel_id}/pipeline/start")
+def api_start_pipeline(channel_id: str) -> dict[str, Any]:
+    try:
+        return start_pipeline(channel_id=channel_id)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/pipeline/{thread_id}")
+def api_get_pipeline_state(thread_id: str) -> dict[str, Any]:
+    try:
+        return get_pipeline_state(thread_id=thread_id)
+    except Exception as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/api/pipeline/{thread_id}/resume")
+def api_resume_pipeline(thread_id: str, body: ResumePipelinePayload) -> dict[str, Any]:
+    try:
+        return resume_pipeline(thread_id=thread_id, payload=body.payload)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/channels/{channel_id}/videos")
+def list_channel_videos(channel_id: str) -> list[dict[str, Any]]:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        rows = (
+            session.execute(
+                select(VideoRecord)
+                .where(VideoRecord.channel_id == channel_id)
+                .order_by(VideoRecord.created_at.desc())
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "id": v.id,
+                "idea": v.idea,
+                "insight": v.insight,
+                "format": v.format,
+                "status": v.status,
+                "created_at": v.created_at.isoformat(),
+            }
+            for v in rows
+        ]

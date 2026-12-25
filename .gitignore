@@ -24,3 +24,7 @@ outputs/
 node_modules/
 dist/
 .next/
+
+# Local LangGraph checkpoints
+data/*.db
+data/*.db-*

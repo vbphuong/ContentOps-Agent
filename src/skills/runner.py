@@ -127,6 +127,9 @@ def generate_script(
     title_word: str = "",
     use_style: bool = True,
     top_k_examples: int = 2,
+    insight: str = "",
+    format_id: str = "",
+    critic_feedback: str = "",
 ) -> ScriptWriterOutput:
     skill = _load_skill("script_writer")
     config = load_channel_config(channel_id)
@@ -171,11 +174,31 @@ def generate_script(
             f"- Format pool có sẵn: {formats_text}.\n"
             f"- Cụm từ cấm tuyệt đối: {banned}."
         )
+        insight_block = (
+            f"\n### Insight gốc BẮT BUỘC của chủ kênh\n{insight.strip()}\n"
+            "(Phải thể hiện tự nhiên, rõ ràng insight này trong phần kể chuyện `story_text`.)\n"
+            if insight.strip()
+            else ""
+        )
+        format_block = (
+            f"\n### Format được chọn\n{format_id}\n"
+            if format_id.strip()
+            else ""
+        )
+        feedback_block = (
+            f"\n### Góp ý cần sửa từ lần kiểm tra trước\n{critic_feedback.strip()}\n"
+            "(Sửa triệt để các lỗi trên, giữ nguyên tinh thần insight gốc.)\n"
+            if critic_feedback.strip()
+            else ""
+        )
         user_prompt = (
             f"Kênh: {config.id} | Niche: {config.niche}\n"
             f"Khán giả: {config.audience}\n"
             f"Từ khóa cảm xúc (title_word): {title_word}\n"
-            f"Chủ đề: {topic}\n\n"
+            f"Chủ đề: {topic}\n"
+            f"{format_block}"
+            f"{insight_block}"
+            f"{feedback_block}\n"
             f"### Style Profile\n"
             f"- Tone: {', '.join(profile.get('tone', []))}\n"
             f"- Nhịp câu: {profile.get('sentence_rhythm', {}).get('summary', '')} "
