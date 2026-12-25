@@ -55,6 +55,15 @@ class VideoTemplate(BaseModel):
     opening: OpeningTemplate = Field(default_factory=OpeningTemplate)
 
 
+class AntiSlopConfig(BaseModel):
+    ban_last_n_formats: int = 2
+    max_embedding_similarity: float = 0.85
+    max_ngram_overlap: float = 0.15
+    max_hook_similarity: float = 0.60
+    min_specificity_score: int = 3
+    min_anti_slop_score: int = 3
+
+
 class ChannelConfig(BaseModel):
     id: str
     niche: str = ""
@@ -65,6 +74,7 @@ class ChannelConfig(BaseModel):
     voices: VoicesConfig = Field(default_factory=VoicesConfig)
     max_cost_per_video_usd: float = 0.50
     video_template: VideoTemplate = Field(default_factory=VideoTemplate)
+    anti_slop: AntiSlopConfig = Field(default_factory=AntiSlopConfig)
 
     def raw_config(self) -> dict[str, Any]:
         return self.model_dump()

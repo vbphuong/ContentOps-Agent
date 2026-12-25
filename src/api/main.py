@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
+from src.checks.anti_slop import check_anti_slop
 from src.config import PROFILES_DIR, ROOT_DIR, list_channel_ids, load_channel_config, load_settings
 from src.db import DocumentRecord, StyleProfileRecord, VideoRecord, get_session_factory, init_db
 from src.evals.run_eval import compute_eval_summary
@@ -413,3 +414,48 @@ def delete_video(video_id: str) -> dict[str, str]:
         session.delete(video)
         session.commit()
     return {"status": "deleted", "id": video_id}
+
+
+class AntiSlopCheckPayload(BaseModel):
+    hook: str = ""
+    story_text: str = ""
+    format_id: str = ""
+    check_embedding: bool = True
+
+
+@app.get("/api/channels/{channel_id}/anti-slop/config")
+def get_anti_slop_config(channel_id: str) -> dict[str, Any]:
+    cfg = load_channel_config(channel_id).anti_slop
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        recent_formats = [
+            f
+            for f in session.execute(
+                select(VideoRecord.format)
+                .where(VideoRecord.channel_id == channel_id)
+                .order_by(VideoRecord.created_at.desc())
+                .limit(cfg.ban_last_n_formats)
+            )
+            .scalars()
+            .all()
+            if f
+        ]
+    return {
+        "thresholds": cfg.model_dump(),
+        "recent_banned_formats": recent_formats,
+    }
+
+
+@app.post("/api/channels/{channel_id}/anti-slop/check")
+def api_check_anti_slop(channel_id: str, body: AntiSlopCheckPayload) -> dict[str, Any]:
+    try:
+        result = check_anti_slop(
+            channel_id=channel_id,
+            hook=body.hook,
+            story_text=body.story_text,
+            format_id=body.format_id,
+            check_embedding=body.check_embedding,
+        )
+        return result.model_dump()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

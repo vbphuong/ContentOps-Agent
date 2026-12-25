@@ -9,6 +9,7 @@ from openai import OpenAI
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
+from src.checks.anti_slop import check_anti_slop
 from src.config import PROFILES_DIR, load_channel_config, load_settings
 from src.db import VideoRecord, get_session_factory, init_db
 from src.evals.judge import score_script_with_judge
@@ -102,7 +103,33 @@ def ideation_node(state: ScriptPipelineState) -> dict[str, Any]:
 
     profile_path = PROFILES_DIR / f"{channel_id}.json"
     profile = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else {}
-    format_list = [f.get("id", "") for f in profile.get("formats", [])] or config.formats
+    all_formats = [f.get("id", "") for f in profile.get("formats", [])] or config.formats
+    banned_n = config.anti_slop.ban_last_n_formats
+
+    recent_formats: list[str] = []
+    settings_db = load_settings()
+    if settings_db.database_url and banned_n > 0:
+        try:
+            init_db(settings_db.database_url)
+            SessionLocal = get_session_factory(settings_db.database_url)
+            with SessionLocal() as session:
+                recent_formats = [
+                    f
+                    for f in session.execute(
+                        select(VideoRecord.format)
+                        .where(VideoRecord.channel_id == channel_id)
+                        .order_by(VideoRecord.created_at.desc())
+                        .limit(banned_n)
+                    )
+                    .scalars()
+                    .all()
+                    if f
+                ]
+        except Exception:
+            recent_formats = []
+
+    allowed_formats = [f for f in all_formats if f not in recent_formats] or all_formats
+    format_list = allowed_formats
     recent_text = "\n".join(f"- {r}" for r in state.get("recent_ideas", [])) or "(chưa có)"
 
     client = OpenAI(api_key=settings.openai_api_key)
@@ -298,6 +325,32 @@ def critic_node(state: ScriptPipelineState) -> dict[str, Any]:
     }
 
 
+def anti_slop_node(state: ScriptPipelineState) -> dict[str, Any]:
+    draft = state.get("draft", {})
+    result = check_anti_slop(
+        channel_id=state["channel_id"],
+        hook=draft.get("hook", ""),
+        story_text=draft.get("story_text", ""),
+        format_id=state.get("format", ""),
+        scores=state.get("scores", {}),
+        check_embedding=True,
+    )
+    existing_feedback = state.get("critic_feedback", "").strip()
+    combined_feedback = existing_feedback
+    if not result.passed:
+        slop_note = "Lỗi Anti-Slop:\n- " + "\n- ".join(result.reasons)
+        combined_feedback = f"{existing_feedback}\n\n{slop_note}".strip()
+
+    overall_passed = bool(state.get("critic_passed")) and result.passed
+    reached_limit = state.get("attempts", 0) >= state.get("max_attempts", MAX_ATTEMPTS)
+    return {
+        "anti_slop": result.model_dump(),
+        "critic_passed": overall_passed,
+        "critic_feedback": combined_feedback if not overall_passed else "",
+        "status": "script_review" if overall_passed or reached_limit else "drafting",
+    }
+
+
 def human_review_node(state: ScriptPipelineState) -> dict[str, Any]:
     decision = interrupt(
         {
@@ -309,6 +362,7 @@ def human_review_node(state: ScriptPipelineState) -> dict[str, Any]:
             "format": state.get("format", ""),
             "draft": state.get("draft", {}),
             "scores": state.get("scores", {}),
+            "anti_slop": state.get("anti_slop", {}),
             "attempts": state.get("attempts", 0),
             "claims_to_verify": state.get("claims_to_verify", []),
         }
@@ -366,7 +420,7 @@ def route_after_insight(state: ScriptPipelineState) -> str:
     return "script"
 
 
-def route_after_critic(state: ScriptPipelineState) -> str:
+def route_after_anti_slop(state: ScriptPipelineState) -> str:
     if state.get("critic_passed"):
         return "review_script"
     if state.get("attempts", 0) >= state.get("max_attempts", MAX_ATTEMPTS):

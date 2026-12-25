@@ -18,6 +18,7 @@ class ScriptPipelineState(TypedDict, total=False):
     scores: dict[str, Any]
     critic_passed: bool
     critic_feedback: str
+    anti_slop: dict[str, Any]
     claims_to_verify: list[str]
     attempts: int
     max_attempts: int

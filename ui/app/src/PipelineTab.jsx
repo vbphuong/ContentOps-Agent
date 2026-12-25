@@ -324,7 +324,25 @@ export default function PipelineTab({ channelId, notify }) {
 
           {state.claims_to_verify?.length > 0 && (
             <div className="banner err">
-              <strong>Claims cần kiểm chứng:</strong> {state.claims_to_verify.join(' | ')}
+              <span><strong>Claims cần kiểm chứng:</strong> {state.claims_to_verify.join(' | ')}</span>
+            </div>
+          )}
+
+          {state.anti_slop && (
+            <div className={`banner ${state.anti_slop.passed ? 'ok' : 'err'}`} style={{ display: 'block' }}>
+              <strong>Anti-Slop: {state.anti_slop.passed ? 'PASS' : 'FAIL'}</strong>
+              <span style={{ marginLeft: 10 }}>
+                emb {((state.anti_slop.metrics?.max_embedding_similarity || 0) * 100).toFixed(1)}% ·
+                3-gram {((state.anti_slop.metrics?.max_ngram_overlap || 0) * 100).toFixed(1)}% ·
+                hook {((state.anti_slop.metrics?.max_hook_similarity || 0) * 100).toFixed(1)}%
+              </span>
+              {state.anti_slop.reasons?.length > 0 && (
+                <ul style={{ margin: '6px 0 0', paddingLeft: 20 }}>
+                  {state.anti_slop.reasons.map((r, i) => (
+                    <li key={i}>{r}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
 

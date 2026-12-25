@@ -30,4 +30,11 @@ video_template:
     blur_strength: 18          # Mức độ mờ (dùng cho filter boxblur/gblur của ffmpeg)
     show_title_word: true      # Hiện duy nhất từ cảm xúc (vd: "Nostalgia")
     transition_to_clear: fade  # Chuyển từ nền mờ sang nền rõ
+anti_slop:
+  ban_last_n_formats: 2
+  max_embedding_similarity: 0.85
+  max_ngram_overlap: 0.15
+  max_hook_similarity: 0.60
+  min_specificity_score: 3
+  min_anti_slop_score: 3
 

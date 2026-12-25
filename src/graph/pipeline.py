@@ -11,13 +11,14 @@ from langgraph.types import Command
 
 from src.config import DATA_DIR
 from src.graph.nodes import (
+    anti_slop_node,
     critic_node,
     human_choose_idea_node,
     human_enter_insight_node,
     human_review_node,
     ideation_node,
     research_node,
-    route_after_critic,
+    route_after_anti_slop,
     route_after_insight,
     route_after_review,
     script_node,
@@ -55,6 +56,7 @@ def _build_graph(checkpointer: SqliteSaver):
     builder.add_node("enter_insight", human_enter_insight_node)
     builder.add_node("script", script_node)
     builder.add_node("critic", critic_node)
+    builder.add_node("anti_slop", anti_slop_node)
     builder.add_node("review_script", human_review_node)
 
     builder.add_edge(START, "research")
@@ -68,9 +70,10 @@ def _build_graph(checkpointer: SqliteSaver):
         {"enter_insight": "enter_insight", "script": "script"},
     )
     builder.add_edge("script", "critic")
+    builder.add_edge("critic", "anti_slop")
     builder.add_conditional_edges(
-        "critic",
-        route_after_critic,
+        "anti_slop",
+        route_after_anti_slop,
         {"script": "script", "review_script": "review_script"},
     )
     builder.add_conditional_edges(
