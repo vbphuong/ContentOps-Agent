@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-25",
+  "description": "Quy tắc chung áp dụng cho mọi kênh trong ContentOps-Agent, cập nhật từ chính sách chính thức của YouTube (monetization, Shorts, GenAI disclosure, copyright, search & discovery).",
+  "factuality_rules": [
+    "Không bịa số liệu, trích dẫn, sự kiện lịch sử, hoặc kết quả nghiên cứu.",
+    "Đánh dấu rõ các claim cần người kiểm chứng trước khi dựng video.",
+    "Phân biệt rõ giữa trải nghiệm cá nhân, suy ngẫm chủ quan, và sự kiện có thể kiểm chứng."
+  ],
+  "basic_banned_phrases_vi": [
+    "Trong thời đại ngày nay",
+    "Trong thế giới hiện đại",
+    "Bạn có biết rằng",
+    "Hãy cùng mình tìm hiểu",
+    "Điều quan trọng nhất là",
+    "Cuối cùng nhưng không kém phần quan trọng",
+    "Đừng quên like và subscribe",
+    "Hành trình của mỗi chúng ta",
+    "Cuộc sống vốn dĩ là vậy",
+    "Một cách kỳ diệu nào đó",
+    "Chẳng phải ai cũng từng",
+    "Tóm lại"
+  ],
+  "originality_and_monetization": {
+    "core_requirement": "Nội dung phải gốc (original) và chân thực (authentic), làm cho người xem thưởng thức hoặc học hỏi thay vì chỉ câu view.",
+    "prohibited_patterns": [
+      "Sản xuất hàng loạt (mass-produced), chung chung (generic), lặp khuôn (repetitive), hoặc thao túng (manipulative).",
+      "Nội dung không gốc: reup clip của người khác, cắt ghép không biến đổi đáng kể hoặc không thêm góc nhìn gốc.",
+      "Tăng view ảo/nhân tạo bằng bot.",
+      "Nội dung không thân thiện với nhà quảng cáo (bạo lực, phản cảm, đồ họa gây sốc)."
+    ],
+    "reviewer_focus_areas": [
+      "Chủ đề chính của kênh",
+      "Video nhiều view nhất",
+      "Video mới nhất",
+      "Nhóm video chiếm thời lượng xem lớn nhất",
+      "Metadata (tiêu đề, thumbnail, mô tả) và mục Giới thiệu kênh"
+    ]
+  },
+  "shorts_specific_rules": {
+    "revenue_eligibility": "Từ 01/02/2027, cần tối thiểu 10 triệu qualified Shorts views trong 90 ngày gần nhất (tính đến ngày 15 của tháng trước) để nhận chia sẻ doanh thu Creator Pool và YouTube Premium.",
+    "music_and_length_rules": [
+      "Shorts dài trên 1 phút có nội dung bị claim bản quyền sẽ bị chặn và không đủ điều kiện kiếm tiền.",
+      "Shorts dùng nhạc bản quyền đối tác vẫn cho creator hưởng 45% phần phân bổ từ Creator Pool (phần tiền bản quyền nhạc trừ vào tổng Creator Pool).",
+      "Chỉ lượt xem hợp lệ ('Engaged views') tuân thủ advertiser-friendly mới được tính tiền."
+    ],
+    "targeted_ads_note": "Từ 01/02/2027, quảng cáo Shorts nhắm vào nhóm nhỏ (<=5 kênh) chia trực tiếp 45% doanh thu ròng cho creator."
+  },
+  "copyright_rules": [
+    "Chỉ dùng nhạc nền, ảnh, B-roll và SFX có giấy phép rõ ràng (YouTube Audio Library, Creator Music, Creative Commons đúng điều khoản, public domain, hoặc tự tạo/có xin phép).",
+    "Lưu thông tin license và credit trong manifest.json nếu giấy phép yêu cầu.",
+    "Tránh tác phẩm phái sinh (derivative work) dựa trên nội dung có bản quyền khi chưa có phép.",
+    "Ý tưởng và sự thật không được bảo hộ bản quyền, nhưng cách thể hiện cố định thì có — không sao chép nguyên văn kịch bản kênh khác."
+  ],
+  "ai_disclosure_rules": {
+    "platform_focus": "youtube_shorts",
+    "studio_setting": "Khi đăng trong YouTube Studio → Attributes → mục 'AI use', chọn Yes nếu video thuộc diện bắt buộc công bố.",
+    "must_disclose_when": [
+      "Khiến người thật trông như đang nói hoặc làm điều họ không thực sự làm.",
+      "Chỉnh sửa cảnh quay của sự kiện hoặc địa điểm có thật.",
+      "Tạo ra cảnh quay chân thực (realistic) nhưng chưa từng xảy ra.",
+      "Tạo nhạc bằng AI là trọng tâm chính của video."
+    ],
+    "notes": [
+      "Nội dung AI không chân thực (hoạt hình/stylized) hoặc chỉnh sửa nhỏ thường không bắt buộc gắn nhãn.",
+      "Tự công bố AI KHÔNG làm giảm lượng tiếp cận hay ảnh hưởng khả năng kiếm tiền.",
+      "YouTube có thể tự động gắn nhãn qua C2PA metadata hoặc hệ thống phát hiện nội bộ.",
+      "Cố tình không công bố nhiều lần có thể bị gỡ video hoặc loại khỏi YouTube Partner Program."
+    ]
+  },
+  "algorithm_and_discovery_notes": {
+    "principle": "Hệ thống tìm video phù hợp cho từng người xem (pull), không đẩy video mù quáng (push).",
+    "ranking_signals": [
+      "Cá nhân hóa người xem: lịch sử xem, bỏ qua, tắt gợi ý, mức độ gắn bó với kênh/chủ đề.",
+      "Hiệu suất video: tỷ lệ chọn xem, thời lượng xem trung bình (AVD), tỷ lệ xem hết (APV), mức hài lòng (survey, likes)."
+    ],
+    "actionable_guidelines": [
+      "Thuật toán không thiên vị định dạng video hay lịch đăng cố định — ưu tiên chất lượng và sự hài lòng khán giả.",
+      "Metadata (tiêu đề, thumbnail) ảnh hưởng gián tiếp qua việc thay đổi hành vi nhấp và xem của khán giả.",
+      "Tags chủ yếu dùng để sửa lỗi chính tả từ khóa, không phải yếu tố xếp hạng chính.",
+      "Theo dõi 3 yếu tố bên ngoài: độ quan tâm chủ đề (Google Trends), mức cạnh tranh, và tính mùa vụ.",
+      "Trạng thái kiếm tiền (icon vàng) không trực tiếp làm giảm khả năng đề xuất, trừ khi nội dung vi phạm an toàn cho mọi nhóm khán giả."
+    ]
+  },
+  "safety_boundaries": [
+    "Không đưa lời khuyên y tế, tài chính, hoặc pháp lý dưới danh nghĩa chuyên gia.",
+    "Tránh nội dung kích động tự làm hại bản thân hoặc ngôn từ thù ghét."
+  ]
+}

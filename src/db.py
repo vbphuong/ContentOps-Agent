@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     JSON,
     DateTime,
@@ -14,6 +15,9 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+
+
+EMBEDDING_DIM = 1536
 
 
 def _utcnow() -> datetime:
@@ -45,8 +49,10 @@ class DocumentRecord(Base):
     date: Mapped[str] = mapped_column(String(32), default="")
     topic: Mapped[str] = mapped_column(Text, default="")
     text: Mapped[str] = mapped_column(Text)
+    story_text: Mapped[str] = mapped_column(Text, default="")
+    definition_text: Mapped[str] = mapped_column(Text, default="")
     content_hash: Mapped[str] = mapped_column(String(32), index=True)
-    embedding: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(EMBEDDING_DIM), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
@@ -101,8 +107,17 @@ class LearningRecord(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
+def _normalize_db_url(database_url: str) -> str:
+    if database_url.startswith("postgresql+psycopg://"):
+        try:
+            import psycopg  # noqa: F401
+        except ImportError:
+            return database_url.replace("postgresql+psycopg://", "postgresql+psycopg2://", 1)
+    return database_url
+
+
 def get_engine(database_url: str):
-    return create_engine(database_url, pool_pre_ping=True)
+    return create_engine(_normalize_db_url(database_url), pool_pre_ping=True)
 
 
 def init_db(database_url: str) -> None:
@@ -111,6 +126,38 @@ def init_db(database_url: str) -> None:
         if database_url.startswith("postgresql"):
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(engine)
+    if database_url.startswith("postgresql"):
+        _migrate_documents_table(engine)
+
+
+def _migrate_documents_table(engine) -> None:
+    """Safely upgrade Phase 1 documents schema to Phase 2 (story/definition + pgvector)."""
+    with engine.begin() as conn:
+        conn.execute(
+            text("ALTER TABLE documents ADD COLUMN IF NOT EXISTS story_text TEXT DEFAULT ''")
+        )
+        conn.execute(
+            text("ALTER TABLE documents ADD COLUMN IF NOT EXISTS definition_text TEXT DEFAULT ''")
+        )
+        col_type = conn.execute(
+            text(
+                """
+                SELECT udt_name
+                FROM information_schema.columns
+                WHERE table_name = 'documents' AND column_name = 'embedding'
+                """
+            )
+        ).scalar()
+        if col_type and col_type != "vector":
+            conn.execute(
+                text(
+                    f"""
+                    ALTER TABLE documents
+                    ALTER COLUMN embedding TYPE vector({EMBEDDING_DIM})
+                    USING NULL
+                    """
+                )
+            )
 
 
 def get_session_factory(database_url: str):

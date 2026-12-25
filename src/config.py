@@ -11,6 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CHANNELS_DIR = ROOT_DIR / "channels"
 DATA_DIR = ROOT_DIR / "data"
+PROFILES_DIR = ROOT_DIR / "profiles"
 
 
 class AppSettings(BaseSettings):
@@ -79,3 +80,31 @@ def load_channel_config(channel_id: str) -> ChannelConfig:
         raise FileNotFoundError(f"Channel config not found: {yaml_path}")
     data = yaml.safe_load(yaml_path.read_text(encoding="utf-8")) or {}
     return ChannelConfig.model_validate(data)
+
+
+def list_channel_ids() -> list[str]:
+    return sorted(
+        path.stem
+        for path in CHANNELS_DIR.glob("*.yaml")
+        if not path.stem.startswith("_")
+    )
+
+
+def update_channel_formats(channel_id: str, format_ids: list[str]) -> None:
+    """Update the `formats:` line in channels/<channel_id>.yaml while preserving comments."""
+    import re
+
+    yaml_path = CHANNELS_DIR / f"{channel_id}.yaml"
+    if not yaml_path.exists():
+        raise FileNotFoundError(f"Channel config not found: {yaml_path}")
+
+    raw = yaml_path.read_text(encoding="utf-8")
+    formatted_list = "[" + ", ".join(format_ids) + "]"
+    new_line = f"formats: {formatted_list}"
+
+    pattern = re.compile(r"^formats:\s*.*$", re.MULTILINE)
+    if pattern.search(raw):
+        updated = pattern.sub(new_line, raw, count=1)
+    else:
+        updated = raw.rstrip() + "\n" + new_line + "\n"
+    yaml_path.write_text(updated, encoding="utf-8")

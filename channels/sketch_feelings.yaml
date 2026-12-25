@@ -4,7 +4,7 @@ niche: kể chuyện đời thường ngắn để phác họa và gọi tên m�
 audience: người trẻ thích chiêm nghiệm, đồng cảm với những cảm xúc khó nói thành lời
 platform: youtube_shorts
 style_profile: profiles/sketch_feelings.json
-formats: []        # Agent sẽ đề xuất 8-12 format ở Phase 2 (vd: mot_tu_mot_chuyen, doi_chieu_qua_khu, khoanh_khac_lang)
+formats: [mot_cau_chuyen_ngan, phac_hoa_cam_xuc, nhung_khoanh_khac, nhung_cau_chuyen_chua_ket_thuc, cam_xuc_trong_doi_thuong, trai_nghiem_chia_se, cau_chuyen_nho, cam_xuc_kho_gio]
 voices:
   narrator:
     description: trầm ấm, chậm rãi, độc thoại kể chuyện

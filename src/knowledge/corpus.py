@@ -8,6 +8,9 @@ from pydantic import BaseModel
 
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n(.*)\Z", re.DOTALL)
+DEFINITION_SPLIT_RE = re.compile(r"\n\s*\[DEFINITION\]\s*\n?", re.IGNORECASE)
+INLINE_SPACE_RE = re.compile(r"[ \t\u00a0]+")
+MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
 
 
 class CorpusDocument(BaseModel):
@@ -19,9 +22,30 @@ class CorpusDocument(BaseModel):
     date: str = ""
     topic: str = ""
     text: str
+    story_text: str = ""
+    definition_text: str = ""
     char_count: int
     word_count: int
     content_hash: str
+
+
+def normalize_text(raw: str) -> str:
+    """Normalize line endings and redundant whitespace while keeping voice intact."""
+    text = raw.replace("\r\n", "\n").replace("\r", "\n")
+    lines = [INLINE_SPACE_RE.sub(" ", line).strip() for line in text.split("\n")]
+    joined = "\n".join(lines).strip()
+    return MULTI_NEWLINE_RE.sub("\n\n", joined)
+
+
+def split_story_and_definition(body: str) -> tuple[str, str]:
+    """Split a corpus body into (story_text, definition_text) using [DEFINITION] marker."""
+    cleaned = normalize_text(body)
+    parts = DEFINITION_SPLIT_RE.split(cleaned, maxsplit=1)
+    if len(parts) == 2:
+        story = normalize_text(parts[0])
+        definition = normalize_text(parts[1])
+        return story, definition
+    return cleaned, ""
 
 
 def _parse_frontmatter(raw: str) -> tuple[dict[str, str], str]:
@@ -46,9 +70,11 @@ def load_corpus_documents(channel_id: str, corpus_dir: Path) -> list[CorpusDocum
     docs: list[CorpusDocument] = []
     for path in sorted(corpus_dir.glob("*.md")):
         raw = path.read_text(encoding="utf-8")
-        meta, body = _parse_frontmatter(raw)
-        if not body:
+        meta, raw_body = _parse_frontmatter(raw)
+        if not raw_body:
             continue
+        body = normalize_text(raw_body)
+        story_text, definition_text = split_story_and_definition(raw_body)
         digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
         doc_id = f"{channel_id}:{path.stem}"
         docs.append(
@@ -61,6 +87,8 @@ def load_corpus_documents(channel_id: str, corpus_dir: Path) -> list[CorpusDocum
                 date=meta.get("date", ""),
                 topic=meta.get("topic", path.stem),
                 text=body,
+                story_text=story_text,
+                definition_text=definition_text,
                 char_count=len(body),
                 word_count=len(body.split()),
                 content_hash=digest,

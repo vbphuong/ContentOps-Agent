@@ -1,0 +1,228 @@
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+from sqlalchemy import func, select
+
+from src.config import PROFILES_DIR, list_channel_ids, load_channel_config, load_settings
+from src.db import DocumentRecord, StyleProfileRecord, get_session_factory, init_db
+from src.knowledge.distill import load_base_rules, save_profile_version
+from src.knowledge.retrieval import retrieve_similar_documents
+
+
+app = FastAPI(title="ContentOps-Agent API", version="0.2.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+class RetrieveRequest(BaseModel):
+    query: str = Field(min_length=1)
+    top_k: int = Field(default=5, ge=1, le=20)
+
+
+class BaseRulesPayload(BaseModel):
+    rules: dict[str, Any]
+
+
+def _get_session_local():
+    settings = load_settings()
+    if not settings.database_url:
+        raise HTTPException(status_code=500, detail="DATABASE_URL is missing in .env")
+    init_db(settings.database_url)
+    return get_session_factory(settings.database_url)
+
+
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok", "phase": "2"}
+
+
+@app.get("/api/channels")
+def list_channels() -> list[dict[str, Any]]:
+    SessionLocal = _get_session_local()
+    items: list[dict[str, Any]] = []
+    with SessionLocal() as session:
+        for channel_id in list_channel_ids():
+            cfg = load_channel_config(channel_id)
+            doc_count = session.execute(
+                select(func.count(DocumentRecord.id)).where(
+                    DocumentRecord.channel_id == channel_id
+                )
+            ).scalar() or 0
+            embedded_count = session.execute(
+                select(func.count(DocumentRecord.id)).where(
+                    DocumentRecord.channel_id == channel_id,
+                    DocumentRecord.embedding.is_not(None),
+                )
+            ).scalar() or 0
+            latest_version = session.execute(
+                select(func.max(StyleProfileRecord.version)).where(
+                    StyleProfileRecord.channel_id == channel_id
+                )
+            ).scalar() or 0
+            items.append(
+                {
+                    "id": cfg.id,
+                    "niche": cfg.niche,
+                    "audience": cfg.audience,
+                    "platform": cfg.platform,
+                    "formats": cfg.formats,
+                    "max_cost_per_video_usd": cfg.max_cost_per_video_usd,
+                    "doc_count": doc_count,
+                    "embedded_count": embedded_count,
+                    "latest_profile_version": latest_version,
+                }
+            )
+    return items
+
+
+@app.get("/api/base-rules")
+def get_base_rules() -> dict[str, Any]:
+    return load_base_rules()
+
+
+@app.put("/api/base-rules")
+def update_base_rules(payload: BaseRulesPayload) -> dict[str, Any]:
+    PROFILES_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = PROFILES_DIR / "base.json"
+    out_path.write_text(
+        json.dumps(payload.rules, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return {"status": "saved", "path": str(out_path), "rules": payload.rules}
+
+
+@app.get("/api/channels/{channel_id}/profile")
+def get_latest_profile(channel_id: str) -> dict[str, Any]:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        record = (
+            session.execute(
+                select(StyleProfileRecord)
+                .where(StyleProfileRecord.channel_id == channel_id)
+                .order_by(StyleProfileRecord.version.desc())
+                .limit(1)
+            )
+            .scalars()
+            .first()
+        )
+        if record:
+            return record.profile_json
+
+    json_path = PROFILES_DIR / f"{channel_id}.json"
+    if json_path.exists():
+        return json.loads(json_path.read_text(encoding="utf-8"))
+
+    raise HTTPException(status_code=404, detail=f"No style profile found for '{channel_id}'")
+
+
+@app.get("/api/channels/{channel_id}/profiles")
+def list_profile_versions(channel_id: str) -> list[dict[str, Any]]:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        records = (
+            session.execute(
+                select(StyleProfileRecord)
+                .where(StyleProfileRecord.channel_id == channel_id)
+                .order_by(StyleProfileRecord.version.desc())
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "id": rec.id,
+                "version": rec.version,
+                "note": (rec.profile_json or {}).get("note", ""),
+                "model_used": (rec.profile_json or {}).get("model_used", ""),
+                "updated_at": (rec.profile_json or {}).get("updated_at", rec.created_at.isoformat()),
+                "format_count": len((rec.profile_json or {}).get("formats", [])),
+                "hook_count": len((rec.profile_json or {}).get("hook_library", [])),
+            }
+            for rec in records
+        ]
+
+
+@app.get("/api/channels/{channel_id}/profiles/{version}")
+def get_profile_version(channel_id: str, version: int) -> dict[str, Any]:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        record = (
+            session.execute(
+                select(StyleProfileRecord).where(
+                    StyleProfileRecord.channel_id == channel_id,
+                    StyleProfileRecord.version == version,
+                )
+            )
+            .scalars()
+            .first()
+        )
+        if not record:
+            raise HTTPException(status_code=404, detail=f"Profile version {version} not found")
+        return record.profile_json
+
+
+@app.put("/api/channels/{channel_id}/profile")
+def save_edited_profile(channel_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    try:
+        version, out_path = save_profile_version(
+            channel_id=channel_id,
+            profile_data=payload,
+            sync_yaml_formats=True,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    saved = json.loads(out_path.read_text(encoding="utf-8"))
+    return {"status": "saved", "version": version, "profile": saved}
+
+
+@app.get("/api/channels/{channel_id}/documents")
+def list_channel_documents(channel_id: str) -> list[dict[str, Any]]:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        docs = (
+            session.execute(
+                select(DocumentRecord)
+                .where(DocumentRecord.channel_id == channel_id)
+                .order_by(DocumentRecord.id.asc())
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "id": d.id,
+                "type": d.type,
+                "platform": d.platform,
+                "date": d.date,
+                "topic": d.topic,
+                "story_text": d.story_text or d.text,
+                "definition_text": d.definition_text or "",
+                "has_embedding": d.embedding is not None,
+            }
+            for d in docs
+        ]
+
+
+@app.post("/api/channels/{channel_id}/retrieve")
+def search_similar_documents(channel_id: str, payload: RetrieveRequest) -> dict[str, Any]:
+    try:
+        hits = retrieve_similar_documents(
+            channel_id=channel_id,
+            query=payload.query,
+            top_k=payload.top_k,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"query": payload.query, "results": hits}

@@ -53,6 +53,8 @@ def run_ingest(channel_id: str, dry_run: bool = False) -> None:
                     date=doc.date,
                     topic=doc.topic,
                     text=doc.text,
+                    story_text=doc.story_text,
+                    definition_text=doc.definition_text,
                     content_hash=doc.content_hash,
                 )
             )

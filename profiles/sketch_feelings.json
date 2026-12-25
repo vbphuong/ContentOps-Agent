@@ -1,0 +1,297 @@
+{
+  "tone": [
+    "trầm tư",
+    "nhẹ nhàng",
+    "tâm sự",
+    "thấu hiểu",
+    "đồng cảm",
+    "chân thật",
+    "tự nhiên",
+    "sâu sắc"
+  ],
+  "sentence_rhythm": {
+    "summary": "Câu ngắn, dễ hiểu, xen kẽ giữa câu dài và câu ngắn tạo nhịp điệu tự nhiên.",
+    "avg_sentence_length": "ngắn 8-15 từ, xen kẽ câu dài chiếm 30%",
+    "pacing_notes": [
+      "Chậm rãi, tạo không gian cho cảm xúc",
+      "Thỉnh thoảng dừng lại để nhấn mạnh ý tưởng",
+      "Sử dụng giọng điệu nhẹ nhàng, không gấp gáp"
+    ]
+  },
+  "vocabulary": {
+    "pronouns": [
+      "tôi",
+      "mình",
+      "các bạn",
+      "các cậu"
+    ],
+    "preferred_words": [
+      "cảm xúc",
+      "kỷ niệm",
+      "nhớ",
+      "buồn",
+      "vui",
+      "nhẹ nhàng",
+      "nhẹ nhõm",
+      "tâm tư"
+    ],
+    "colloquialisms": [
+      "đi dạo",
+      "đi ăn",
+      "cà phê",
+      "đi học",
+      "đi chơi"
+    ],
+    "avoid_style": [
+      "quá trang trọng",
+      "sử dụng từ ngữ phức tạp",
+      "câu văn dài dòng",
+      "khiên cưỡng"
+    ]
+  },
+  "openings": [
+    "Có những nỗi buồn không có tên, chỉ biết nó đến lúc trời vừa tắt nắng...",
+    "Lạ thật, tôi không nhớ rõ mặt người ấy, nhưng lại nhớ mùi cà phê hôm đó...",
+    "Phòng vẫn sáng đèn, người vẫn ngồi đầy bàn, vậy mà tự dưng thấy mình lạc lõng...",
+    "Có một nơi tôi chưa từng đặt chân đến, nhưng lạ là cứ thấy nhớ quay quắt...",
+    "Hôm qua tôi đi ngang qua quán cũ, tự nhiên bước chậm lại mà không hiểu vì sao..."
+  ],
+  "endings": [
+    "Hoá ra thứ mình nhớ nhất không phải là người đó, mà là phiên bản mình khi ấy...",
+    "Cảm xúc đó chẳng làm tôi buồn lâu, chỉ để lại một khoảng lặng rất vừa vặn...",
+    "Và rồi mọi thứ cũng trôi qua, chỉ còn vài mảnh ký ức ở lại rất khẽ...",
+    "Đôi khi, lớn lên chỉ là học cách ngồi yên với những câu hỏi chẳng có đáp án...",
+    "Nếu tối nay bạn cũng thấy hơi chênh vênh, mong là đoạn này làm bạn thấy nhẹ hơn một chút..."
+  ],
+  "banned_phrases": [
+    "Trong thời đại ngày nay",
+    "Bạn có biết rằng",
+    "Hãy cùng mình tìm hiểu",
+    "Điều quan trọng nhất là",
+    "Cuối cùng nhưng không kém phần quan trọng",
+    "Đừng quên like và subscribe",
+    "Hành trình của mỗi chúng ta",
+    "Cuộc sống vốn dĩ là vậy",
+    "Một cách kỳ diệu nào đó",
+    "Chẳng phải ai cũng từng"
+  ],
+  "examples": [
+    {
+      "topic": "Nostalgia",
+      "excerpt": "Như mọi buổi tối, tôi đang lướt mạng xã hội...",
+      "why_it_fits": "Phác họa nỗi buồn dịu dàng khi nhớ về quá khứ."
+    },
+    {
+      "topic": "Sonder",
+      "excerpt": "Tôi đã từng rất quan tâm đến ánh nhìn của người khác...",
+      "why_it_fits": "Nhận ra sự phức tạp của cuộc sống xung quanh."
+    },
+    {
+      "topic": "Kenopsia",
+      "excerpt": "Hôm nay là ngày cuối của kì 3...",
+      "why_it_fits": "Cảm giác trống trải ở nơi từng đông vui."
+    }
+  ],
+  "hook_library": [
+    {
+      "id": "sensory_gap_nostalgia",
+      "pattern": "Lạ thật, tôi không nhớ rõ [điều lớn], nhưng lại nhớ nguyên [chi tiết giác quan nhỏ]...",
+      "example": "Lạ thật, tôi không nhớ rõ hôm đó hai đứa nói gì, nhưng lại nhớ nguyên tiếng quạt trần quay lạch cạch dưới trời mưa...",
+      "best_for": "Kỷ niệm cũ, nostalgia, saudade — khi giác quan lưu giữ quá khứ rõ hơn lý trí."
+    },
+    {
+      "id": "quiet_absence_kenopsia",
+      "pattern": "[Không gian vốn đông vui] giờ [trạng thái trống vắng], vậy mà tôi cứ nghe như [dư âm cũ]...",
+      "example": "Hành lang lớp học tắt hết đèn từ lâu, vậy mà đứng ở cửa tôi vẫn nghe như đâu đó còn tiếng kéo ghế ồn ào...",
+      "best_for": "Kenopsia, hồi ức về nơi chốn từng gắn bó nay trống trải."
+    },
+    {
+      "id": "crowd_contrast_loneliness",
+      "pattern": "[Cảnh đông đúc/ấm áp bên ngoài], vậy mà tự dưng thấy [cảm giác tách biệt bên trong]...",
+      "example": "Phòng vẫn sáng đèn, người vẫn ngồi kín bàn, vậy mà giữa lúc mọi người cười to nhất tôi lại thấy mình trôi ra ngoài...",
+      "best_for": "Cô đơn giữa đám đông, sonder, cảm giác lạc lõng không rõ lý do."
+    },
+    {
+      "id": "unvisited_longing_anemoia",
+      "pattern": "Có một [thời điểm/nơi chốn] tôi chưa từng đi qua, nhưng cứ chạm vào [tín hiệu nhỏ] là thấy nhớ quay quắt...",
+      "example": "Có một thập niên tôi chưa từng sống qua, nhưng cứ nghe tiếng đĩa than rè khẽ là tim lại trùng xuống như người về muộn...",
+      "best_for": "Anemoia, hiraeth, sehnsucht — nỗi nhớ mơ hồ về thứ chưa từng thuộc về mình."
+    },
+    {
+      "id": "unnamed_hour_melancholy",
+      "pattern": "Có những nỗi buồn không có tên, chỉ biết nó hay ghé đúng lúc [khung giờ/ánh sáng chuyển giao]...",
+      "example": "Có những nỗi buồn chẳng có tên, chỉ biết nó hay ngồi xuống cạnh mình đúng lúc trời vừa tắt nắng mà chưa kịp bật đèn...",
+      "best_for": "Buồn man mác, chênh vênh cuối ngày, cảm xúc khó gọi tên."
+    },
+    {
+      "id": "muscle_memory_habit",
+      "pattern": "Tôi vẫn giữ thói quen [hành động nhỏ vô thức], dù [người/lí do cũ] đã không còn ở đó nữa...",
+      "example": "Hôm qua tôi đi ngang quán cũ, tự nhiên bước chậm lại rồi quay đầu nhìn — mất hai giây mới nhớ nơi đó đã đổi chủ từ mùa trước...",
+      "best_for": "Tiếc nuối âm thầm, chia xa, thói quen chưa kịp quên."
+    },
+    {
+      "id": "half_second_realization",
+      "pattern": "Phải mất đúng [khoảng thời gian rất ngắn] nhìn [chi tiết đời thường], tôi mới nhận ra [sự thật về mình/người khác]...",
+      "example": "Phải nhìn ông chú ngồi đối diện gấp gọn tờ tiền lẻ vào ví mất ba lần, tôi mới giật mình nhớ mình đâu phải nhân vật chính duy nhất ở đây...",
+      "best_for": "Sonder, chiêm nghiệm về người lạ, thức tỉnh nhẹ nhàng."
+    },
+    {
+      "id": "fragile_beauty_mono_no_aware",
+      "pattern": "[Khoảnh khắc đẹp và ngắn ngủi], đẹp đến mức chưa kịp vui đã thấy hơi tiếc...",
+      "example": "Nắng chiều hắt qua ô cửa xe buýt chỉ đúng ba phút thôi, mà tôi cứ tiếc như thể một buổi chiều nào đó vừa trôi mất mãi mãi...",
+      "best_for": "Mono no aware, bittersweet — cái đẹp đi kèm ý thức về sự chóng tàn."
+    },
+    {
+      "id": "echo_of_unspoken",
+      "pattern": "Tôi gõ xong [câu muốn nói], đọc lại hai lần, rồi xóa hết chỉ để gửi đi [câu an toàn]...",
+      "example": "Tôi gõ xong một đoạn dài để hỏi thăm, đọc lại thấy thừa quá, rồi xóa sạch chỉ gửi đúng hai chữ: \"Dạo này ổn không?\"...",
+      "best_for": "Tình bạn phai dần, bỏ lỡ kết nối, biết ơn hoặc thương cảm chưa nói ra."
+    },
+    {
+      "id": "familiar_glitch_deja_vu",
+      "pattern": "Chỉ là [hành động bình thường], vậy mà sống lưng khựng lại vì tưởng như mình đã sống qua cảnh này rồi...",
+      "example": "Chỉ là cúi xuống nhặt chiếc chìa khóa rơi dưới bàn, vậy mà tự dưng tôi đứng sững vì góc nắng này giống hệt một giấc mơ cũ...",
+      "best_for": "Déjà vu, khoảnh khắc lửng lơ giữa thực và ký ức (liminal)."
+    },
+    {
+      "id": "quiet_relief_weather",
+      "pattern": "Ngoài kia [thời tiết/áp lực đang diễn ra], còn tôi chỉ ngồi yên nghe [âm thanh bình yên] mà thấy mình được buông xuống...",
+      "example": "Ngoài trời mưa đập rào rào lên mái tôn, cả thành phố như rối tung lên, riêng tôi trong góc phòng nghe tiếng nước nhỏ mà thấy nhẹ bẫng...",
+      "best_for": "Chrysalism, petrichor, hygge, cảm giác an toàn và thở phào."
+    },
+    {
+      "id": "changing_home_solastalgia",
+      "pattern": "Mọi thứ vẫn nằm đúng địa chỉ cũ, chỉ có [dấu hiệu nhỏ thay đổi] làm tôi thấy mình như khách lạ...",
+      "example": "Con hẻm nhà vẫn mang đúng cái tên đó, nhưng hàng cây cũ bị đốn mất rồi — đứng trước cửa nhà mình mà tôi lại thấy lạc đường...",
+      "best_for": "Solastalgia, trưởng thành, trở về nơi cũ nhưng không còn như xưa."
+    }
+  ],
+  "formats": [
+    {
+      "id": "mot_cau_chuyen_ngan",
+      "name": "Một câu chuyện ngắn",
+      "description": "Kể một câu chuyện ngắn gọn về một cảm xúc cụ thể.",
+      "structure": [
+        "Mở đầu",
+        "Mô tả cảm xúc",
+        "Kết thúc"
+      ],
+      "best_emotion_types": [
+        "nostalgia",
+        "saudade",
+        "hiraeth"
+      ]
+    },
+    {
+      "id": "phac_hoa_cam_xuc",
+      "name": "Phác họa cảm xúc",
+      "description": "Mô tả một cảm xúc thông qua một trải nghiệm cụ thể.",
+      "structure": [
+        "Giới thiệu trải nghiệm",
+        "Mô tả cảm xúc",
+        "Kết luận"
+      ],
+      "best_emotion_types": [
+        "mono_no_aware",
+        "sehnsucht",
+        "bittersweet"
+      ]
+    },
+    {
+      "id": "nhung_khoanh_khac",
+      "name": "Những khoảnh khắc đáng nhớ",
+      "description": "Chia sẻ những khoảnh khắc nhỏ nhưng ý nghĩa.",
+      "structure": [
+        "Mở đầu",
+        "Mô tả khoảnh khắc",
+        "Phản ứng cảm xúc"
+      ],
+      "best_emotion_types": [
+        "quiet_regret",
+        "grief_in_ordinary_days",
+        "small_wonder"
+      ]
+    },
+    {
+      "id": "nhung_cau_chuyen_chua_ket_thuc",
+      "name": "Những câu chuyện chưa kết thúc",
+      "description": "Kể về những trải nghiệm không có kết thúc rõ ràng.",
+      "structure": [
+        "Giới thiệu câu chuyện",
+        "Mô tả diễn biến",
+        "Kết thúc mở"
+      ],
+      "best_emotion_types": [
+        "unfinished_story",
+        "closure",
+        "letting_go"
+      ]
+    },
+    {
+      "id": "cam_xuc_trong_doi_thuong",
+      "name": "Cảm xúc trong đời thường",
+      "description": "Kể về những cảm xúc trong những tình huống hàng ngày.",
+      "structure": [
+        "Mở đầu",
+        "Mô tả tình huống",
+        "Phản ứng cảm xúc"
+      ],
+      "best_emotion_types": [
+        "emotional_exhaustion",
+        "sunday_scaries",
+        "hope_after_rain"
+      ]
+    },
+    {
+      "id": "trai_nghiem_chia_se",
+      "name": "Trải nghiệm chia sẻ",
+      "description": "Chia sẻ một trải nghiệm cá nhân và cảm xúc liên quan.",
+      "structure": [
+        "Giới thiệu trải nghiệm",
+        "Mô tả cảm xúc",
+        "Kết luận"
+      ],
+      "best_emotion_types": [
+        "second_chance",
+        "quiet_pride",
+        "becoming_older"
+      ]
+    },
+    {
+      "id": "cau_chuyen_nho",
+      "name": "Câu chuyện nhỏ",
+      "description": "Kể một câu chuyện nhỏ về một cảm xúc cụ thể.",
+      "structure": [
+        "Mở đầu",
+        "Mô tả cảm xúc",
+        "Kết thúc"
+      ],
+      "best_emotion_types": [
+        "solitude",
+        "afterglow",
+        "homecoming"
+      ]
+    },
+    {
+      "id": "cam_xuc_kho_gio",
+      "name": "Cảm xúc khó gọi tên",
+      "description": "Kể về những cảm xúc khó gọi tên trong cuộc sống.",
+      "structure": [
+        "Mở đầu",
+        "Mô tả cảm xúc",
+        "Kết thúc"
+      ],
+      "best_emotion_types": [
+        "imposter_feeling",
+        "liminal_feeling",
+        "unspoken_gratitude"
+      ]
+    }
+  ],
+  "channel_id": "sketch_feelings",
+  "version": 4,
+  "model_used": "gpt-4o-mini",
+  "source_doc_count": 50,
+  "note": "Nâng cấp 12 hook library theo giọng thơ, giàu hình ảnh giác quan như mục openings",
+  "updated_at": "2026-12-25T03:44:41.559109+00:00"
+}

@@ -19,3 +19,8 @@ venv/
 tmp/
 cache/
 outputs/
+
+# Node / Frontend
+node_modules/
+dist/
+.next/
