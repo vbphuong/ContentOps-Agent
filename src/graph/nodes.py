@@ -369,11 +369,19 @@ def human_review_node(state: ScriptPipelineState) -> dict[str, Any]:
     )
     action = str(decision.get("action", "approve")).strip().lower()
     if action == "rewrite":
-        user_feedback = str(decision.get("feedback", "")).strip() or "Hãy viết lại tự nhiên hơn và bám sát insight gốc."
+        auto_reasons = list((state.get("anti_slop") or {}).get("reasons", []))
+        user_feedback = str(decision.get("feedback", "")).strip()
+        parts: list[str] = []
+        if user_feedback:
+            parts.append(user_feedback)
+        if auto_reasons:
+            parts.append("Phải khắc phục triệt để các lỗi Anti-Slop sau (không lặp hook/cách diễn đạt/cấu trúc của video cũ):\n- " + "\n- ".join(auto_reasons))
+        if not parts:
+            parts.append("Hãy viết lại tự nhiên hơn, đổi hook mới hoàn toàn và bám sát insight gốc.")
         return {
             "status": "drafting",
             "approved": False,
-            "critic_feedback": user_feedback,
+            "critic_feedback": "\n\n".join(parts),
             "attempts": 0,
         }
 

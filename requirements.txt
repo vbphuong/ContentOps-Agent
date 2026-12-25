@@ -11,3 +11,5 @@ langgraph-checkpoint-sqlite>=2.0
 fastapi>=0.110
 uvicorn[standard]>=0.29
 requests>=2.31
+Pillow>=10.0
+python-multipart>=0.0.9

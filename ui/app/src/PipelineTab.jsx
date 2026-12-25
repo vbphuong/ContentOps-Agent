@@ -337,11 +337,30 @@ export default function PipelineTab({ channelId, notify }) {
                 hook {((state.anti_slop.metrics?.max_hook_similarity || 0) * 100).toFixed(1)}%
               </span>
               {state.anti_slop.reasons?.length > 0 && (
-                <ul style={{ margin: '6px 0 0', paddingLeft: 20 }}>
+                <ul style={{ margin: '6px 0 10px', paddingLeft: 20 }}>
                   {state.anti_slop.reasons.map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}
                 </ul>
+              )}
+              {!state.anti_slop.passed && (
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  disabled={busy}
+                  onClick={() =>
+                    resume(
+                      {
+                        action: 'rewrite',
+                        feedback:
+                          'Đổi hoàn toàn hook mở đầu và cách triển khai để không lặp video cũ. Loại bỏ câu sáo rỗng, giữ chi tiết giác quan thật và bám sát insight gốc.',
+                      },
+                      'Đang viết lại script để tránh lặp video cũ và khắc phục lỗi Anti-Slop...',
+                    )
+                  }
+                >
+                  {busy ? 'Đang viết lại...' : '↻ Viết lại để sửa lỗi Anti-Slop (tránh lặp video cũ)'}
+                </button>
               )}
             </div>
           )}

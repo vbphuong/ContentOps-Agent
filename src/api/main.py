@@ -3,13 +3,14 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from src.checks.anti_slop import check_anti_slop
-from src.config import PROFILES_DIR, ROOT_DIR, list_channel_ids, load_channel_config, load_settings
+from src.config import DATA_DIR, PROFILES_DIR, ROOT_DIR, list_channel_ids, load_channel_config, load_settings
 from src.db import DocumentRecord, StyleProfileRecord, VideoRecord, get_session_factory, init_db
 from src.evals.run_eval import compute_eval_summary
 from src.graph.pipeline import (
@@ -20,6 +21,15 @@ from src.graph.pipeline import (
 )
 from src.knowledge.distill import load_base_rules, save_profile_version
 from src.knowledge.retrieval import retrieve_similar_documents
+from src.media.providers import normalize_audio_to_wav, probe_duration_sec
+from src.media.render import render_video
+from src.media.storyboard import (
+    VideoStoryboard,
+    generate_storyboard,
+    load_storyboard,
+    save_storyboard,
+    video_output_dir,
+)
 
 
 EVALS_DIR = ROOT_DIR / "evals"
@@ -459,3 +469,162 @@ def api_check_anti_slop(channel_id: str, body: AntiSlopCheckPayload) -> dict[str
         return result.model_dump()
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+class RenderVideoPayload(BaseModel):
+    definition_voice: str = "definition_female"
+    music_filename: str = ""
+    burn_subtitles: bool = True
+    narrator_mode: str = "upload"
+    motion_mode: str = "ken_burns"
+    consistent_character: bool = True
+
+
+def _get_video_record(video_id: str) -> VideoRecord:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        video = session.get(VideoRecord, video_id)
+        if not video:
+            raise HTTPException(status_code=404, detail=f"Video not found: {video_id}")
+        return video
+
+
+@app.get("/api/channels/{channel_id}/assets/music")
+def list_music_assets(channel_id: str) -> list[str]:
+    music_dir = DATA_DIR / channel_id / "assets" / "music"
+    if not music_dir.exists():
+        return []
+    return sorted(
+        p.name
+        for p in music_dir.iterdir()
+        if p.is_file() and p.suffix.lower() in {".mp3", ".wav", ".m4a", ".ogg"}
+    )
+
+
+@app.get("/api/videos/{video_id}/media")
+def get_video_media(video_id: str) -> dict[str, Any]:
+    video = _get_video_record(video_id)
+    sb = load_storyboard(video.channel_id, video.id)
+    out_dir = video_output_dir(video.channel_id, video.id)
+    cap_path = out_dir / "caption.json"
+    caption = json.loads(cap_path.read_text(encoding="utf-8")) if cap_path.exists() else {}
+    mp4_exists = (out_dir / "output.mp4").exists()
+    audio_exists = bool(sb and sb.narrator_audio_path and (ROOT_DIR / sb.narrator_audio_path).exists()) or bool(
+        sb and sb.narrator_audio_path and __import__("pathlib").Path(sb.narrator_audio_path).exists()
+    )
+    return {
+        "video": {
+            "id": video.id,
+            "channel_id": video.channel_id,
+            "idea": video.idea,
+            "format": video.format,
+            "status": video.status,
+            "cost": video.cost,
+        },
+        "storyboard": sb.model_dump() if sb else None,
+        "has_narrator_audio": audio_exists,
+        "has_output_mp4": mp4_exists,
+        "caption": caption,
+    }
+
+
+@app.post("/api/videos/{video_id}/storyboard")
+def api_generate_storyboard(video_id: str) -> dict[str, Any]:
+    video = _get_video_record(video_id)
+    try:
+        sb = generate_storyboard(
+            channel_id=video.channel_id,
+            video_id=video.id,
+            idea=video.idea,
+            script_blob=video.script,
+        )
+        return sb.model_dump()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.put("/api/videos/{video_id}/storyboard")
+def api_save_storyboard(video_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    video = _get_video_record(video_id)
+    payload["video_id"] = video.id
+    payload["channel_id"] = video.channel_id
+    try:
+        sb = VideoStoryboard.model_validate(payload)
+        save_storyboard(sb)
+        return sb.model_dump()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/videos/{video_id}/narrator-audio")
+async def api_upload_narrator_audio(video_id: str, file: UploadFile = File(...)) -> dict[str, Any]:
+    video = _get_video_record(video_id)
+    sb = load_storyboard(video.channel_id, video.id)
+    if sb is None:
+        raise HTTPException(status_code=400, detail="Hãy tạo storyboard trước khi tải/ghi âm giọng đọc.")
+
+    out_dir = video_output_dir(video.channel_id, video.id)
+    suffix = (file.filename or "recording.webm").rsplit(".", 1)[-1].lower()
+    if suffix not in {"webm", "wav", "mp3", "m4a", "ogg", "aac"}:
+        suffix = "webm"
+    raw_path = out_dir / f"narrator_raw.{suffix}"
+    wav_path = out_dir / "narrator_saved.wav"
+
+    raw_bytes = await file.read()
+    raw_path.write_bytes(raw_bytes)
+    try:
+        normalize_audio_to_wav(raw_path, wav_path)
+        dur = probe_duration_sec(wav_path)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Không xử lý được file âm thanh: {exc}") from exc
+
+    sb.narrator_audio_path = str(wav_path)
+    sb.narrator_duration_sec = dur
+    save_storyboard(sb)
+    return {"status": "saved", "duration_sec": dur, "path": str(wav_path)}
+
+
+@app.get("/api/videos/{video_id}/narrator-audio")
+def api_get_narrator_audio(video_id: str):
+    video = _get_video_record(video_id)
+    wav_path = video_output_dir(video.channel_id, video.id) / "narrator_saved.wav"
+    if not wav_path.exists():
+        raise HTTPException(status_code=404, detail="Chưa có bản ghi âm giọng đọc.")
+    return FileResponse(str(wav_path), media_type="audio/wav", filename="narrator.wav")
+
+
+@app.post("/api/videos/{video_id}/render")
+def api_render_video(video_id: str, body: RenderVideoPayload) -> dict[str, Any]:
+    video = _get_video_record(video_id)
+    sb = load_storyboard(video.channel_id, video.id)
+    if sb is None:
+        raise HTTPException(status_code=400, detail="Chưa có storyboard.")
+    try:
+        report = render_video(
+            sb=sb,
+            definition_voice=body.definition_voice,
+            music_filename=body.music_filename,
+            burn_subtitles=body.burn_subtitles,
+            narrator_mode=body.narrator_mode,
+            motion_mode=body.motion_mode,
+            consistent_character=body.consistent_character,
+        )
+        SessionLocal = _get_session_local()
+        with SessionLocal() as session:
+            rec = session.get(VideoRecord, video_id)
+            if rec:
+                rec.status = "video_review"
+                rec.cost = float(report.get("estimated_cost_usd", 0.0))
+                session.commit()
+        return report
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/videos/{video_id}/output.mp4")
+def api_get_output_mp4(video_id: str):
+    video = _get_video_record(video_id)
+    mp4_path = video_output_dir(video.channel_id, video.id) / "output.mp4"
+    if not mp4_path.exists():
+        raise HTTPException(status_code=404, detail="Chưa có file video đã dựng.")
+    return FileResponse(str(mp4_path), media_type="video/mp4", filename=f"{video_id.replace(':', '_')}.mp4")

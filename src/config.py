@@ -24,6 +24,7 @@ class AppSettings(BaseSettings):
     openai_api_key: str = ""
     viettel_ai_tts_token: str = ""
     image_api_key: str = ""
+    falai_api_key: str = ""
     database_url: str = ""
 
 
@@ -53,6 +54,12 @@ class OpeningTemplate(BaseModel):
 
 class VideoTemplate(BaseModel):
     opening: OpeningTemplate = Field(default_factory=OpeningTemplate)
+    visual_style: str = (
+        "warm hand-drawn ink sketch and soft watercolor illustration, "
+        "muted nostalgic palette, gentle sunlight, cozy everyday mood, no text, no watermark"
+    )
+    image_model: str = "fal-ai/flux/schnell"
+    image_cost_usd: float = 0.003
 
 
 class AntiSlopConfig(BaseModel):

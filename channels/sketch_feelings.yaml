@@ -24,6 +24,9 @@ voices:
   pause_before_definition_sec: 0.6  # Khoảng lặng ngắn giữa phần kể và phần định nghĩa
 max_cost_per_video_usd: 0.50
 video_template:
+  visual_style: "warm hand-drawn ink sketch and soft watercolor illustration, muted nostalgic palette, gentle afternoon light, cozy poetic everyday Vietnamese atmosphere, vertical composition, no text, no letters, no watermark"
+  image_model: "fal-ai/flux/schnell"
+  image_cost_usd: 0.003
   opening:
     duration_sec: 2.5          # Số giây hiện từ cảm xúc đầu video
     background_blur: true      # Vẫn chạy cảnh mở đầu nhưng làm mờ

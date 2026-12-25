@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import AntiSlopTab from './AntiSlopTab.jsx';
 import EvalTab from './EvalTab.jsx';
 import PipelineTab from './PipelineTab.jsx';
+import VideoStudioTab from './VideoStudioTab.jsx';
 
 const TABS = [
   { id: 'pipeline', label: 'Script Pipeline' },
+  { id: 'video', label: 'Video Studio (9:16)' },
   { id: 'antislop', label: 'Anti-Slop Lab' },
   { id: 'style', label: 'Style Profile' },
   { id: 'hooks', label: 'Hook Library' },
@@ -613,6 +615,8 @@ export default function App() {
         )}
 
         {tab === 'pipeline' && <PipelineTab channelId={channelId} notify={notify} />}
+
+        {tab === 'video' && <VideoStudioTab channelId={channelId} notify={notify} />}
 
         {tab === 'antislop' && <AntiSlopTab channelId={channelId} notify={notify} />}
 
