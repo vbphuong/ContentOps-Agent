@@ -1,0 +1,363 @@
+{
+  "channel_id": "sketch_feelings",
+  "generated_at": "2026-12-25T03:53:08.505026+00:00",
+  "topic_count": 15,
+  "script_count": 30,
+  "writer_model": "gpt-4o",
+  "judge_model": "gpt-4o",
+  "items": [
+    {
+      "topic_id": "t01_nostalgia",
+      "title_word": "Nostalgia",
+      "group": "Thời gian & ký ức",
+      "prompt": "Gặp lại bạn cũ hoặc đi ngang ngôi trường xưa, nhớ một quá khứ biết chắc không thể quay lại.",
+      "script_a": {
+        "title_word": "Nostalgia",
+        "hook": "Hôm qua tôi đi ngang qua trường cũ, tự nhiên bước chậm lại mà không hiểu vì sao...",
+        "story_text": "Hôm qua tôi đi ngang qua trường cũ, tự nhiên bước chậm lại mà không hiểu vì sao. Cổng trường vẫn đó, cánh cửa sắt đã nhuốm màu thời gian, nhưng ký ức thì lại hiện rõ mồn một. Tôi nhớ những buổi sáng nắng vàng trải dài trên sân, tiếng chuông reo vang làm nhịp tim cũng theo đó mà rộn ràng. Nhớ cả những buổi chiều ngồi dưới gốc phượng, lắng nghe tiếng ve kêu râm ran, lòng thả trôi theo những giấc mơ vụn vặt của tuổi trẻ. Đôi khi, đi ngang qua thôi cũng đủ để thấy mình như trở lại hồi đó, khi mọi thứ còn đơn giản và tràn đầy hy vọng. Nhưng rồi, tôi biết mình chẳng thể quay lại, chỉ còn những mảnh ký ức ở lại rất khẽ. Hoá ra thứ mình nhớ nhất không phải là người đó, mà là phiên bản mình khi ấy...",
+        "definition_text": "Đây là cảm giác nhớ về một quá khứ biết chắc không thể quay lại, khi đi ngang qua những nơi chốn gợi nhớ.",
+        "format_id": "phac_hoa_cam_xuc",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Nostalgia",
+        "hook": "Bạn đã bao giờ đi ngang ngôi trường cũ và thấy lòng mình xao xuyến?",
+        "story_text": "Hôm nay, tôi có dịp đi ngang qua ngôi trường mà mình đã từng học. Những bức tường sơn màu nhạt, hình ảnh cây bàng già cỗi đứng lẻ loi giữa sân trường, tất cả như kéo tôi trở lại những năm tháng tuổi thơ vô tư và hồn nhiên. Tôi nhớ những buổi sáng chạy vội vào lớp để không bị trễ giờ, nhớ tiếng chuông reo vang lên báo hiệu giờ ra chơi, và cả những lần cùng bạn bè tụ tập dưới gốc cây để chia sẻ những câu chuyện không đầu không cuối. Gặp lại một người bạn cũ ở góc phố, chúng tôi không giấu nổi nụ cười khi nhắc lại những trò nghịch ngợm ngày xưa. Có những ký ức sống động như mới chỉ xảy ra hôm qua, nhưng lại biết chắc rằng chúng sẽ mãi mãi chỉ là kỷ niệm. Cảm giác ấy, vừa ấm áp vừa man mác buồn, khiến tôi nhận ra giá trị của những điều đã qua, dù không thể quay trở lại, nhưng vẫn luôn hiện hữu trong tâm trí mỗi khi nhớ về.",
+        "definition_text": "Đây là cảm giác khi ta nhớ về những kỷ niệm xưa, những khoảnh khắc đẹp đẽ đã qua mà chúng ta không thể quay lại, nhưng vẫn luôn ẩn sâu trong trái tim.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": [
+          "Nostalgia là cảm giác nhớ về quá khứ.",
+          "Ký ức từ thời đi học thường gắn bó với nhiều người.",
+          "Những kỷ niệm đẹp không thể quay lại nhưng luôn hiện hữu trong tâm trí."
+        ]
+      }
+    },
+    {
+      "topic_id": "t02_kenopsia",
+      "title_word": "Kenopsia",
+      "group": "Thời gian & ký ức",
+      "prompt": "Đứng trong một nơi từng đông vui (lớp học, văn phòng) lúc đã trống không.",
+      "script_a": {
+        "title_word": "Kenopsia",
+        "hook": "Cảm giác lạc lõng khi thấy một nơi từng đầy ắp tiếng cười giờ chỉ còn lại sự im lặng.",
+        "story_text": "Bạn đã bao giờ bước vào một lớp học cũ, nơi từng vang lên tiếng cười đùa của bạn bè, nhưng giờ chỉ còn lại những dãy bàn ghế trống không? Hãy tưởng tượng một văn phòng, nơi từng là trung tâm của sự sôi động, tiếng gõ bàn phím và những cuộc trò chuyện rôm rả, giờ chỉ còn lại ánh sáng nhạt nhòa từ màn hình máy tính đang tắt. Đó là một cảm giác kỳ lạ, như thể bạn đang đứng giữa hai thế giới – một thế giới của quá khứ đã qua và một hiện tại trống rỗng, nơi mọi thứ dường như ngừng lại. Những ký ức ùa về, từng góc phòng, từng chi tiết nhỏ đều mang theo câu chuyện của riêng nó. Và bạn đứng đó, cảm nhận sự im lặng đến nao lòng, như thể chờ đợi điều gì đó sẽ xảy ra, nhưng mãi không đến. Đó chính là kenopsia, một cảm giác vừa quen thuộc vừa xa lạ, khiến ta chợt nhận ra sự vô thường của thời gian và không gian.",
+        "definition_text": "Đây là cảm giác khi bạn thấy một nơi từng đông đúc giờ chỉ còn lại sự im lặng và trống trải.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Kenopsia",
+        "hook": "Hành lang lớp học tắt hết đèn từ lâu, vậy mà đứng ở cửa tôi vẫn nghe như đâu đó còn tiếng kéo ghế ồn ào...",
+        "story_text": "Hành lang lớp học tắt hết đèn từ lâu, vậy mà đứng ở cửa tôi vẫn nghe như đâu đó còn tiếng kéo ghế ồn ào. Mọi người đã về hết, chỉ còn lại mình tôi với ánh sáng le lói từ cửa sổ. Bảng đen vẫn còn nét chữ nguệch ngoạc của tiết học cuối. Bụi phấn bay lơ lửng, như những mảnh ký ức chưa kịp tan. Có lần tôi ngồi ở đây, cười đùa cùng bạn bè, tiếng cười vang vọng khắp phòng. Giờ đây, chỉ còn lại những hàng ghế xếp ngay ngắn, im lặng đến lạ lùng. Tôi đi chầm chậm qua từng bàn, chạm vào những dấu vết mờ nhạt của những ngày học đã qua. Hoá ra, thứ mình nhớ nhất không phải là những bài giảng, mà là những khoảnh khắc nhỏ bé, đơn giản như thế này. Những khoảnh khắc không thể quay lại, chỉ còn là một mảnh ký ức khẽ khàng trong tâm trí.",
+        "definition_text": "Đây là cảm giác khi đứng giữa không gian từng đông vui, giờ trống vắng, nhưng dư âm cũ vẫn như còn vang vọng.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t03_anemoia",
+      "title_word": "Anemoia",
+      "group": "Thời gian & ký ức",
+      "prompt": "Nhớ một thời đại hoặc nơi chốn mà mình chưa từng thực sự sống ở đó.",
+      "script_a": {
+        "title_word": "Anemoia",
+        "hook": "Bạn đã bao giờ cảm thấy nhớ nhung một thời đại mà mình chưa từng trải qua chưa?",
+        "story_text": "Có bao giờ bạn ngồi nghe một bản nhạc jazz cổ điển và tưởng tượng mình đang lạc vào một quán cà phê nhỏ ở Paris những năm 1920? Hoặc khi xem một bộ phim trắng đen cũ kỹ, bạn bỗng cảm thấy như mình đang sống trong thập kỷ 50, với những chiếc xe cổ điển và phong cách thời trang thanh lịch? Đó chính là cảm giác anemoia, một nỗi nhớ về một thời đại hay nơi chốn mà bạn chưa từng thực sự sống. Đôi khi, chỉ cần một bức ảnh cũ, một đoạn phim tài liệu hay một câu chuyện kể lại từ người lớn tuổi cũng đủ để khơi dậy trong bạn một cảm giác kỳ lạ nhưng đầy hấp dẫn. Đây không chỉ là sự tò mò mà còn là một kết nối vô hình với quá khứ, cho phép chúng ta trải nghiệm và cảm nhận những điều chưa từng thuộc về mình. Anemoia nhắc nhở chúng ta rằng, dù thời gian có trôi qua, những giá trị và ký ức của các thời đại trước vẫn luôn tồn tại và tạo nên một phần của chính chúng ta ngày nay.",
+        "definition_text": "Đây là cảm giác nhớ nhung một thời đại hoặc nơi chốn mà mình chưa từng thực sự sống ở đó.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Anemoia",
+        "hook": "Có một thập niên tôi chưa từng sống qua, nhưng cứ nghe tiếng đĩa than rè khẽ là tim lại trùng xuống như người về muộn...",
+        "story_text": "Có một thập niên tôi chưa từng sống qua, nhưng cứ nghe tiếng đĩa than rè khẽ là tim lại trùng xuống như người về muộn. Chiều nay, ngồi trong góc quán cà phê nhỏ, ánh nắng vàng nhạt len lỏi qua từng khe cửa, tôi thấy mình như đang ở một nơi nào đó rất xa. Giọng hát xưa cũ phát ra từ chiếc máy nghe nhạc cổ, âm thanh rè rè như tiếng thì thầm của thời gian. Tôi nhắm mắt, tưởng tượng mình đang bước đi trên con phố lát đá, nơi xe cộ không ồn ào như bây giờ, chỉ có tiếng chuông xe đạp leng keng và những câu chuyện râm ran bên ly trà sữa đá. Mở mắt ra, mọi thứ vẫn quen thuộc, nhưng lòng vẫn vương vấn một chút nhớ nhung không rõ hình hài. Có lẽ chỉ là một thoáng cảm giác, nhưng lại thật sâu sắc...",
+        "definition_text": "Đây là cảm giác nhớ một thời đại hoặc nơi chốn mà mình chưa từng thực sự sống ở đó, nhưng vẫn thấy gắn bó lạ kỳ.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t04_sonder",
+      "title_word": "Sonder",
+      "group": "Con người & khoảng cách",
+      "prompt": "Ngồi kẹt xe và nhận ra ai đi ngang cũng có một cuộc đời riêng phức tạp như mình.",
+      "script_a": {
+        "title_word": "Sonder",
+        "hook": "Bạn đã bao giờ nghĩ về cuộc đời của những người xa lạ xung quanh chưa?",
+        "story_text": "Mỗi ngày, chúng ta thường xuyên bị mắc kẹt trong dòng xe cộ đông đúc, hối hả. Khi ngồi sau tay lái và chờ đợi đèn xanh, bạn có bao giờ tự hỏi ai là những người đi ngang qua mình không? Đó là một người đàn ông trông vội vã với bộ đồ công sở, có thể đang lo lắng về cuộc họp quan trọng. Hay một cô gái trẻ nhìn như đang mơ màng, có thể đang nghĩ về buổi hẹn hò tối nay. Có thể là một bà mẹ đang vội vã đón con sau giờ học, hay một cụ già đang lặng lẽ ngắm phố phường, nhớ về những ngày xưa cũ. Mỗi cá nhân đều có một câu chuyện, một cuộc đời phức tạp mà chúng ta không thể thấy hết chỉ bằng cái nhìn thoáng qua. Cảm giác nhận ra điều đó, rằng tất cả mọi người đều có những lo toan, vui buồn riêng, được gọi là 'sonder'.",
+        "definition_text": "Đây là cảm giác khi nhận ra rằng mỗi người xa lạ mà ta gặp đều có một cuộc đời phức tạp và sống động như chính mình.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Sonder",
+        "hook": "Phải mất đúng hai giây nhìn những gương mặt lướt qua cửa kính, tôi mới nhận ra mỗi người đều có câu chuyện riêng...",
+        "story_text": "Chiều nay, tôi kẹt xe giữa dòng người đông đúc. Tiếng còi xe, tiếng người nói chuyện ồn ào hòa lẫn vào nhau. Tôi ngồi lặng lẽ, mắt nhìn qua cửa kính xe bus. Phải mất đúng hai giây nhìn những gương mặt lướt qua cửa kính, tôi mới nhận ra mỗi người đều có câu chuyện riêng. Người phụ nữ bên kia đang loay hoay với chiếc điện thoại, có lẽ đang chờ một tin nhắn quan trọng. Cậu thanh niên đeo tai nghe, mặt trầm tư như đang lạc vào một thế giới khác. Cô bé nhỏ ngồi cạnh mẹ, mắt tròn xoe nhìn phố phường chạy qua. Tự dưng, tôi thấy mình chỉ là một phần nhỏ trong bức tranh phức tạp của cuộc sống này. Mỗi người, mỗi cuộc đời đều mang theo những niềm vui, nỗi buồn riêng mà tôi chưa bao giờ chạm tới. Và rồi mọi thứ cũng trôi qua, chỉ còn vài mảnh ký ức ở lại rất khẽ...",
+        "definition_text": "Đây là cảm giác nhận ra rằng tất cả những người xung quanh đều có cuộc đời riêng phức tạp không kém gì cuộc sống của mình.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t05_loneliness_in_crowd",
+      "title_word": "Loneliness in a crowd",
+      "group": "Con người & khoảng cách",
+      "prompt": "Ngồi giữa quán cà phê đông nghẹt nhưng vẫn thấy mình tách biệt hẳn.",
+      "script_a": {
+        "title_word": "Loneliness in a crowd",
+        "hook": "Quán cà phê đông nghẹt, người vẫn cười nói rôm rả, vậy mà tôi cứ thấy mình trôi ra ngoài...",
+        "story_text": "Quán cà phê đông nghẹt, người vẫn cười nói rôm rả. Tôi ngồi đó, tay khuấy nhẹ ly cà phê đã nguội từ lâu. Tiếng thìa chạm thành cốc vang lên đều đặn, như một nhịp điệu riêng giữa dòng người ồn ào. Cửa sổ phía bên phải, ánh nắng chiếu vào làm mắt tôi hơi nheo lại. Mọi người xung quanh vẫn đắm chìm trong câu chuyện của mình, còn tôi cứ thấy mình trôi ra ngoài, như một khán giả đứng nhìn từ xa. Những ánh mắt lướt qua mà không dừng lại, những câu chuyện không hề có tôi. Có lúc tôi tự hỏi, lẽ nào mình đã bỏ lỡ điều gì? Có phải giữa muôn vàn tiếng cười, mình đã quên mất cách hòa vào đó? Nhưng rồi tôi nhận ra, đôi khi, chỉ cần ngồi nghe cũng đã đủ. Không phải lúc nào cũng cần phải nói, phải cười, để chứng tỏ sự tồn tại của mình. Và rồi mọi thứ cũng trôi qua, chỉ còn vài mảnh ký ức ở lại rất khẽ...",
+        "definition_text": "Đây là cảm giác lạc lõng giữa đám đông, khi xung quanh là tiếng cười nói nhưng trong lòng lại thấy mình tách biệt.",
+        "format_id": "cam_xuc_kho_gio",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Cô đơn giữa đám đông",
+        "hook": "Bạn đã bao giờ ngồi giữa một quán cà phê đông đúc mà vẫn thấy mình lẻ loi chưa?",
+        "story_text": "Trong một buổi chiều cuối tuần, Minh quyết định ghé vào một quán cà phê nổi tiếng giữa lòng thành phố. Tiếng ồn ào của những cuộc trò chuyện, tiếng cười vang vọng khắp nơi. Những ánh đèn vàng ấm áp phủ đầy không gian, tạo cảm giác gần gũi nhưng Minh lại không thể hòa mình vào không khí ấy. Anh ngồi lặng lẽ bên cửa sổ, nhìn dòng người qua lại và cảm giác như mình đang ở một thế giới khác, hoàn toàn tách biệt. Minh quan sát những nhóm bạn vui vẻ, những cặp đôi hạnh phúc, và chợt nhận ra mình đang cảm thấy một sự cô đơn sâu sắc. Dù xung quanh là hàng chục người, nhưng cảm giác lạc lõng cứ bám riết lấy anh. Đây là một khoảnh khắc mà Minh nhận ra rằng, đôi khi, việc ở giữa đám đông không đảm bảo rằng ta sẽ không cảm thấy cô đơn.",
+        "definition_text": "Đây là cảm giác khi bạn ngồi giữa một đám đông nhưng vẫn cảm thấy mình hoàn toàn lẻ loi, như thể bạn không thực sự thuộc về nơi đó.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t06_fading_friendship",
+      "title_word": "Fading friendship",
+      "group": "Con người & khoảng cách",
+      "prompt": "Không cãi nhau, không giận hờn, chỉ là hai người dần ít nhắn tin hơn.",
+      "script_a": {
+        "title_word": "Fading friendship",
+        "hook": "Lạ thật, tôi không nhớ rõ hôm đó hai đứa nói gì, nhưng lại nhớ nguyên tiếng quạt trần quay lạch cạch dưới trời mưa...",
+        "story_text": "Lạ thật, tôi không nhớ rõ hôm đó hai đứa nói gì, nhưng lại nhớ nguyên tiếng quạt trần quay lạch cạch dưới trời mưa. Hồi đó, chúng tôi có thể ngồi hàng giờ, chỉ để kể nhau nghe những chuyện không đầu không cuối. Vậy mà giờ, tôi ngồi đây, cầm điện thoại lên mà không biết gõ gì. Tin nhắn cuối cùng từ mấy tháng trước, chỉ là cái nhãn dán \"bữa nào rảnh đi cà phê\". Chẳng có giận hờn nào, chỉ là cuộc sống cứ cuốn đi, khiến hai người từng thân thiết giờ chỉ còn là những dòng chữ trên màn hình. Lần cuối cùng gặp, tôi đã nghĩ sẽ có lần sau. Nhưng lần sau đó mãi không đến, như một lời hứa không nói ra, chỉ âm thầm trôi vào quên lãng. Giờ ngồi đây, tôi chỉ thấy lòng mình trĩu nặng, nhưng lại chẳng biết phải làm gì để kéo lại những kỷ niệm đã xa.",
+        "definition_text": "Đây là cảm giác khi tình bạn nhạt dần, không có cãi vã mà chỉ là khoảng cách cứ lớn thêm.",
+        "format_id": "phac_hoa_cam_xuc",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Tình bạn phai nhạt",
+        "hook": "Khi một tình bạn không còn như xưa dù không có mâu thuẫn nào.",
+        "story_text": "Hãy tưởng tượng bạn có một người bạn thân, từng trò chuyện mỗi ngày, chia sẻ mọi điều trong cuộc sống. Nhưng rồi, không biết từ lúc nào, tin nhắn dần ít đi. Không có cuộc cãi vã nào, không có xích mích nào đáng kể. Chỉ đơn giản là cuộc sống bận rộn hơn, hoặc có lẽ là những sở thích mới bắt đầu kéo hai người ra xa nhau. Bạn vẫn quan tâm đến nhau, nhưng những cuộc hội thoại không còn kéo dài như trước. Những câu \"rảnh không?\" giờ đây đã chuyển thành \"khi nào có thời gian thì gặp nhỉ?\". Dù không có tranh cãi, không có giận dỗi, nhưng cảm giác tiếc nuối vẫn dần lớn hơn. Có lẽ, đó là lúc nhận ra rằng một mối quan hệ cần chăm sóc, giống như một cái cây cần được tưới nước đều đặn để không phai nhạt theo thời gian.",
+        "definition_text": "Đây là cảm giác khi tình bạn dần trở nên xa cách, không phải vì tranh cãi mà chỉ đơn giản là vì cuộc sống thay đổi.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t07_sunday_scaries",
+      "title_word": "Sunday scaries",
+      "group": "Nội tâm khó gọi tên",
+      "prompt": "Tối Chủ nhật đang yên bình, bỗng chạnh lòng nhớ mai lại là thứ Hai.",
+      "script_a": {
+        "title_word": "Sunday scaries",
+        "hook": "Có những nỗi buồn không có tên, chỉ biết nó hay ghé đúng lúc hoàng hôn Chủ nhật...",
+        "story_text": "Có những nỗi buồn không có tên, chỉ biết nó hay ghé đúng lúc hoàng hôn Chủ nhật buông xuống. Chiều Chủ nhật thường trôi qua nhanh hơn chúng ta mong đợi. Sáng dậy còn nhẩn nha uống cà phê, đọc sách, vậy mà chỉ mới chớp mắt, nắng ngoài cửa sổ đã nhạt dần. Ánh sáng dịu dàng chuyển sang màu cam nhạt, gió cũng bắt đầu se lạnh. Ngồi thẫn thờ nhìn bầu trời đổi sắc, tôi chợt thấy lòng mình chùng xuống. Lòng vòng trong đầu là những to-do-list chưa kịp hoàn thành, là những cuộc họp, deadline ngày mai. Ngày Chủ nhật yên bình bỗng chốc trở nên nặng trĩu, như thể cả thế giới đang chuẩn bị một cuộc đua mới mà mình chưa sẵn sàng. Nhưng rồi, tôi nhận ra cảm giác này chỉ thoáng qua, và tối Chủ nhật cũng chỉ là một phần của vòng tuần hoàn cuộc sống. Đôi khi, lớn lên chỉ là học cách ngồi yên với những câu hỏi chẳng có đáp án...",
+        "definition_text": "Đây là cảm giác bồn chồn, lo lắng khi ngày Chủ nhật gần kết thúc, nhắc nhở ta về những trách nhiệm của ngày mai.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Sunday Scaries",
+        "hook": "Bạn có bao giờ thấy lo lắng vào tối Chủ nhật không?",
+        "story_text": "Tối Chủ nhật, bạn vừa ngồi xuống với tách trà nóng, tập trung vào một bộ phim yêu thích, tận hưởng những khoảnh khắc cuối cùng của ngày nghỉ cuối tuần. Không khí yên bình bao trùm, nhưng bỗng dưng, một cảm giác lạ thường len lỏi vào tâm trí. Đó là khi bạn nhớ ra rằng ngày mai là thứ Hai. Công việc, học tập và những trách nhiệm thường nhật đang đợi bạn ở phía trước. Cảm giác lo lắng và áp lực từ tuần mới bắt đầu đè nặng lên tâm hồn. Không ít người trong chúng ta đã từng trải qua giây phút này, khi sự yên bình của tối Chủ nhật bị phá vỡ bởi suy nghĩ về thứ Hai. Nhưng hãy nhớ, bạn không đơn độc. Hãy thử biến cảm giác này thành động lực để chuẩn bị thật tốt cho tuần mới, và đừng quên dành thời gian thư giãn vào cuối tuần để nạp lại năng lượng cho bản thân.",
+        "definition_text": "Đây là cảm giác lo lắng và áp lực xuất hiện vào tối Chủ nhật khi nghĩ đến tuần làm việc sắp tới. Nhiều người gọi đó là 'Sunday Scaries' – nỗi sợ ngày Chủ nhật.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": [
+          "Sunday Scaries là cảm giác lo lắng vào tối Chủ nhật.",
+          "Nhiều người trải qua cảm giác này trước khi tuần mới bắt đầu."
+        ]
+      }
+    },
+    {
+      "topic_id": "t08_imposter_feeling",
+      "title_word": "Imposter feeling",
+      "group": "Nội tâm khó gọi tên",
+      "prompt": "Được khen giỏi, nhưng trong lòng vẫn sợ mọi người phát hiện mình không giỏi đến vậy.",
+      "script_a": {
+        "title_word": "Cảm giác kẻ mạo danh",
+        "hook": "Bạn có bao giờ lo lắng rằng thành công của mình chỉ là may mắn?",
+        "story_text": "Hãy tưởng tượng bạn vừa nhận được một lời khen từ sếp về dự án gần đây. Mọi người xung quanh đều chúc mừng, nhưng trong lòng bạn lại dấy lên một nỗi sợ vô hình. Bạn tự hỏi: \"Liệu mình có thật sự giỏi như họ nghĩ?\". Có một giọng nói nhỏ trong đầu bảo rằng có thể tất cả chỉ là may mắn, rằng sớm muộn mọi người cũng sẽ phát hiện ra sự thật. Đó chính là cảm giác kẻ mạo danh. \n\nĐôi khi, bạn cảm thấy như một diễn viên đang đóng vai trong một vở kịch mà ai cũng tin là thật. Những thành công đạt được không đủ để bạn tin tưởng vào khả năng của mình. Dù đã làm việc chăm chỉ và đạt được nhiều thành tựu, bạn vẫn không thể gạt bỏ nỗi lo rằng mình không xứng đáng với những lời khen ngợi đó. \n\nHãy nhớ rằng, cảm giác này rất phổ biến và bạn không đơn độc. Quan trọng là nhận ra giá trị thực sự của bản thân và dần xây dựng lòng tin vào chính mình.",
+        "definition_text": "Đây là cảm giác khi bạn lo sợ mình không xứng đáng với những thành công đạt được và sợ bị phát hiện rằng mình không giỏi như mọi người nghĩ.",
+        "format_id": "default",
+        "claims_to_verify": [
+          "Cảm giác kẻ mạo danh là rất phổ biến và nhiều người trải qua.",
+          "Người có cảm giác kẻ mạo danh thường tự nghi ngờ khả năng của mình dù đã có thành công rõ ràng."
+        ]
+      },
+      "script_b": {
+        "title_word": "Imposter feeling",
+        "hook": "Phòng vẫn sáng đèn, người vẫn ngồi kín bàn, vậy mà giữa lúc mọi người cười to nhất tôi lại thấy mình trôi ra ngoài...",
+        "story_text": "Phòng vẫn sáng đèn, người vẫn ngồi kín bàn, vậy mà giữa lúc mọi người cười to nhất tôi lại thấy mình trôi ra ngoài. Mới đây thôi, thầy giáo vừa khen bài luận của tôi \"xuất sắc\" khiến cả lớp quay lại nhìn với ánh mắt ngưỡng mộ. Tôi chỉ biết nở nụ cười gượng gạo, đáp lại \"Cảm ơn thầy\". Nhưng trong lòng thì như có cơn bão nhỏ, xáo trộn và hoài nghi. Có khi nào, tất cả chỉ là may mắn, rằng tôi chẳng giỏi như mọi người nghĩ? Mỗi lần nghe lời khen, tôi lại sợ một ngày nào đó, họ sẽ phát hiện ra rằng tôi chỉ là một kẻ đóng vai người giỏi. Cảm giác này cứ âm ỉ, len lỏi trong từng ngóc ngách của tâm trí, khiến tôi không thể tận hưởng niềm vui trọn vẹn.",
+        "definition_text": "Đây là cảm giác khi được khen ngợi nhưng vẫn lo sợ mình không thực sự giỏi như mọi người tưởng.",
+        "format_id": "cam_xuc_kho_gio",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t09_overthinking_2am",
+      "title_word": "Overthinking at 2 AM",
+      "group": "Nội tâm khó gọi tên",
+      "prompt": "Căn phòng tối yên tĩnh, nhưng đầu óc tự dựng lại hàng chục kịch bản cũ.",
+      "script_a": {
+        "title_word": "Overthinking at 2 AM",
+        "hook": "Tại sao mọi suy nghĩ lại trở nên hỗn loạn vào lúc 2 giờ sáng?",
+        "story_text": "Căn phòng tối chỉ có ánh sáng yếu ớt từ chiếc đèn ngủ, tạo nên một không gian yên tĩnh tuyệt đối. Nhưng trong đầu bạn, mọi thứ không hề yên tĩnh. Bạn nằm đó, mắt mở trừng trừng nhìn lên trần nhà, từng kịch bản cũ, từng sai lầm và quyết định đã qua cứ thế hiện ra rõ ràng như một bộ phim quay chậm. \"Mình đã nói gì sai?\" \"Lẽ ra mình nên làm khác đi.\" Những câu hỏi không có hồi đáp cứ thế quay vòng, khiến tâm trí bạn như đang chạy đua với chính mình. Mỗi ý nghĩ lại kéo theo một chuỗi những lo lắng mới, làm cho giấc ngủ trở nên xa vời. Tiếng tích tắc của đồng hồ như nhấn mạnh rằng thời gian vẫn trôi, nhưng bạn thì bị mắc kẹt trong vòng lặp suy nghĩ không hồi kết này. Đến khi nhận ra, đã là 3 giờ sáng, và bạn vẫn chưa thể chợp mắt.",
+        "definition_text": "Đây là cảm giác khi bạn không thể ngừng suy nghĩ về những điều đã qua, đặc biệt là vào lúc đêm khuya, khi mọi thứ xung quanh đều yên tĩnh.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": [
+          "Mọi người thường suy nghĩ nhiều hơn vào ban đêm do sự yên tĩnh của môi trường.",
+          "Quá trình suy nghĩ nhiều (overthinking) có thể làm ảnh hưởng đến giấc ngủ."
+        ]
+      },
+      "script_b": {
+        "title_word": "Overthinking at 2 AM",
+        "hook": "Căn phòng trọ tối om, đồng hồ chỉ hơn hai giờ sáng...",
+        "story_text": "Căn phòng trọ tối om, đồng hồ chỉ hơn hai giờ sáng, quạt vẫn quay đều đều vậy mà mắt tôi cứ mở thao láo nhìn trần nhà. Cả ngày đi học đi làm mệt bở hơi tai, cứ tưởng đặt lưng xuống là ngủ ngay, ai dè nằm im một cái là cái đầu lại tự động bật chế độ chiếu lại những kịch bản cũ. Nào là cuộc hội thoại chưa xong, những câu nói lỡ lời, những lần mình đáng lẽ phải hành xử khác. Đèn đường hắt qua ô cửa sổ, vẽ lên tường những bóng hình mơ hồ mà sao giống như những mảnh ký ức không bao giờ chịu yên vị. Tiếng xe chạy ngoài đường đôi lúc xé tan sự yên tĩnh, nhưng rồi cũng nhanh chóng chìm vào im lặng. Trong khoảnh khắc đó, tôi nhận ra mình đang sống lại những điều đã qua, mà chẳng thể thay đổi bất kỳ điều gì. Chỉ có thể chờ đến khi mỏi mắt, để giấc ngủ đến và cuốn trôi tất cả đi...",
+        "definition_text": "Đây là cảm giác không thể ngủ được lúc đêm khuya vì đầu óc cứ mãi suy nghĩ vẩn vơ.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t10_chrysalism",
+      "title_word": "Chrysalism",
+      "group": "Yên bình & đời thường",
+      "prompt": "Nằm trong chăn ấm nghe tiếng mưa rơi ngoài cửa sổ.",
+      "script_a": {
+        "title_word": "Chrysalism",
+        "hook": "Bạn đã bao giờ nằm trong chăn ấm nghe tiếng mưa rơi chưa?",
+        "story_text": "Khi trời bắt đầu đổ mưa, tôi nhanh chóng cuộn mình trong chiếc chăn ấm áp, cảm nhận từng giọt mưa rơi nhẹ nhàng ngoài cửa sổ. Âm thanh của mưa như một bản nhạc du dương, xua tan đi mọi lo âu và căng thẳng. Trong khoảnh khắc ấy, thế giới bên ngoài dường như chậm lại, chỉ còn lại tôi và cảm giác yên bình đến lạ lùng. Từng giọt mưa như đang thì thầm những câu chuyện xa xưa, đưa tôi về những kỷ niệm tuổi thơ khi được mẹ kể chuyện dưới ánh đèn mờ ảo. Không cần vội vã, không cần lo lắng, chỉ cần tận hưởng khoảnh khắc này. Đó là chrysalism – một thuật ngữ diễn tả cảm giác an toàn, bình yên khi ở trong nhà nghe mưa rơi, như trở về một cái kén bảo vệ mình khỏi thế giới bên ngoài. Có lẽ, đôi khi chúng ta đều cần những khoảnh khắc như thế để tâm hồn được thư giãn và tái tạo năng lượng.",
+        "definition_text": "Đây là cảm giác an toàn và bình yên khi ở trong nhà, nghe tiếng mưa rơi bên ngoài, như được bao bọc trong một chiếc kén.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": [
+          "Chrysalism là cảm giác an toàn và bình yên khi ở trong nhà nghe tiếng mưa rơi.",
+          "Âm thanh của mưa giúp xua tan lo âu và căng thẳng."
+        ]
+      },
+      "script_b": {
+        "title_word": "Chrysalism",
+        "hook": "Lạ thật, tôi không nhớ rõ hôm đó trời mưa từ lúc nào, nhưng lại nhớ nguyên cảm giác ấm áp khi nằm trong chăn...",
+        "story_text": "Trời mưa lộp độp ngoài cửa sổ, từng giọt nước rơi như gõ nhịp đều đều. Tôi nằm trong chăn ấm, nghe tiếng mưa rơi mà lòng nhẹ bẫng. Lạ thật, tôi không nhớ rõ hôm đó trời mưa từ lúc nào, nhưng lại nhớ nguyên cảm giác ấm áp khi nằm trong chăn. Đèn phòng đã tắt từ lâu, chỉ còn ánh sáng nhè nhẹ từ đèn ngủ hắt lên tường. Tôi có thể nghe rõ tiếng lá cây xào xạc theo từng cơn gió, như thể cả thế giới ngoài kia đang thì thầm điều gì đó rất riêng. Chẳng biết từ lúc nào, tôi đã quen thuộc với cảm giác này, một chút cô đơn nhưng lại thật an yên. Thời gian như ngừng trôi, chỉ còn lại tôi và âm thanh của mưa. Một khoảnh khắc đẹp và ngắn ngủi, đẹp đến mức chưa kịp vui đã thấy hơi tiếc...",
+        "definition_text": "Đây là cảm giác an yên khi nằm trong nhà, nghe tiếng mưa rơi bên ngoài.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t11_petrichor",
+      "title_word": "Petrichor",
+      "group": "Yên bình & đời thường",
+      "prompt": "Mùi đất ẩm sau cơn mưa đầu mùa gợi lại một chiều tan học cũ.",
+      "script_a": {
+        "title_word": "Petrichor",
+        "hook": "Bạn có nhớ mùi đất ẩm sau cơn mưa đầu mùa không?",
+        "story_text": "Có những buổi chiều tan học, khi trời vừa ngớt mưa, tôi thường đạp xe trên con đường đất đỏ dẫn về nhà. Hương đất ẩm quyện trong không khí mát lạnh, như một bản nhạc của thiên nhiên, khiến lòng tôi nhẹ nhàng đến lạ. Những giọt mưa còn vương lại trên lá, long lanh như những viên ngọc nhỏ, phản chiếu ánh nắng nhạt nhòa của buổi chiều. Mùi đất sau mưa không chỉ là mùi hương, mà còn là ký ức, là cảm giác thanh bình của những ngày thơ ấu. Những ngày mà lo toan còn chưa chạm đến, khi cuộc sống chỉ đơn giản là những vòng xe quay dưới bầu trời xanh ngắt. Ngày ấy, tôi không nhận ra rằng mùi hương ấy có tên gọi riêng, nhưng bây giờ, tôi biết đó là \"petrichor\". Mỗi lần ngửi thấy mùi đất ẩm, tôi lại thấy mình trở về với những chiều tan học, với cái cảm giác vô tư và hồn nhiên của tuổi thơ.",
+        "definition_text": "Đây là cảm giác khi ngửi thấy mùi hương dễ chịu của đất ẩm sau cơn mưa, khiến ta nhớ lại những ký ức xưa cũ.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": [
+          "Mùi đất ẩm sau mưa có tên gọi là 'petrichor'.",
+          "Cảm giác khi ngửi mùi đất sau mưa gợi lại ký ức xưa."
+        ]
+      },
+      "script_b": {
+        "title_word": "Petrichor",
+        "hook": "Lạ thật, tôi không nhớ rõ hôm tan học đó, nhưng lại nhớ mùi đất ẩm nồng nồng sau cơn mưa...",
+        "story_text": "Chiều nay, khi cơn mưa đầu mùa bất chợt ập xuống, tôi đứng nép mình dưới mái hiên của một quán nhỏ. Mùi đất ẩm ngai ngái bốc lên từ mặt đường nóng rẫy, gợi nhớ về những buổi tan học ngày xưa. Lạ thật, tôi không nhớ rõ hôm đó mình và lũ bạn cười đùa ra sao, nhưng lại nhớ mùi đất sau mưa, cái mùi mà mỗi lần hít vào, lòng lại chùng xuống như đang trở về một thời đã qua. Chúng tôi thường đứng đợi nhau dưới mái hiên trường, nhìn mưa rơi mà chẳng nói gì, chỉ lặng lẽ cảm nhận từng giọt nước đọng trên tóc. Những ký ức ấy giờ chỉ còn lại trong thoáng chốc này, khi mùi đất ẩm đưa tôi trở về với những chiều tan học cũ, ngắn ngủi mà đẹp đẽ biết bao. Đôi khi, lớn lên chỉ là học cách ngồi yên với những câu hỏi chẳng có đáp án...",
+        "definition_text": "Đây là cảm giác khi mùi đất sau cơn mưa gợi lại những ký ức cũ, đưa ta về một thời đã qua.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t12_solitude",
+      "title_word": "Solitude",
+      "group": "Yên bình & đời thường",
+      "prompt": "Ở một mình nhưng không hề cô đơn, mà thấy nhẹ nhõm như được thở sâu.",
+      "script_a": {
+        "title_word": "Solitude",
+        "hook": "Có những nỗi buồn chẳng có tên, chỉ biết nó hay ghé đúng lúc trời vừa tắt nắng mà chưa kịp bật đèn...",
+        "story_text": "Chiều hoàng hôn, tôi ngồi trên ban công nhỏ, nhìn ánh sáng vàng rực rỡ dần tắt. Không gian tĩnh lặng, chỉ còn tiếng lá xào xạc nhè nhẹ trong gió. Lạ thật, khi mọi thứ dần tối, lòng tôi lại nhẹ nhõm lạ thường. Không còn tiếng ồn ào, không còn những cuộc trò chuyện dở dang. Chỉ còn tôi và những ý nghĩ của riêng mình. Đôi khi, việc ngồi một mình như thế lại mang đến cảm giác yên bình vô cùng. Như thể tôi có thể hít thở sâu hơn, như thể mọi gánh nặng trong tâm hồn đều tan biến dần theo ánh sáng cuối ngày. Có thể người khác sẽ thấy cô đơn, nhưng với tôi, đó là khoảnh khắc quý giá để lắng nghe tiếng lòng mình rõ ràng nhất. Và rồi mọi thứ cũng trôi qua, chỉ còn vài mảnh ký ức ở lại rất khẽ...",
+        "definition_text": "Đây là cảm giác một mình nhưng không cô đơn, mà thấy nhẹ nhõm như được thở sâu.",
+        "format_id": "cam_xuc_trong_doi_thuong",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Solitude",
+        "hook": "Bạn đã bao giờ cảm thấy nhẹ nhõm khi ở một mình chưa?",
+        "story_text": "Trong cuộc sống hối hả ngày nay, có khi nào bạn cảm thấy cần một khoảng lặng cho riêng mình? Đó là những khoảnh khắc khi bạn rời xa những ồn ào, tấp nập để tìm về sự tĩnh lặng của tâm hồn. Khi tôi bước vào khu vườn nhỏ sau nhà, chỉ có tiếng lá cây xào xạc trong gió, tôi chợt nhận ra rằng, không cần phải đi đâu xa, chỉ cần một góc nhỏ yên bình cũng đủ để tôi cảm nhận được sự nhẹ nhõm. Lúc đó, tôi thở sâu và cảm thấy như mọi lo toan trong lòng dần tan biến. Không phải vì tôi muốn trốn tránh thế giới, mà vì tôi muốn tìm lại sự cân bằng cho chính mình. Ở một mình, tôi có thể tự do suy nghĩ, tự do mơ mộng và tự do cảm nhận. Đó là khi tôi nhận ra rằng, ở một mình không đồng nghĩa với cô đơn, mà là một cơ hội để tái tạo năng lượng và yêu thương bản thân mình hơn nữa.",
+        "definition_text": "Đây là cảm giác khi bạn tìm thấy sự bình yên và thoải mái trong không gian riêng tư của chính mình, không phải để cô lập, mà để thấy nhẹ nhõm và tự do.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t13_unsent_message",
+      "title_word": "Unsent message",
+      "group": "Nuối tiếc & chữa lành",
+      "prompt": "Gõ một đoạn tin nhắn rất dài cho ai đó, đọc lại, rồi xóa hết.",
+      "script_a": {
+        "title_word": "Unsent message",
+        "hook": "Bạn đã bao giờ viết một tin nhắn dài rồi xóa đi chưa?",
+        "story_text": "Có những lúc cảm xúc dâng trào, bạn muốn gửi ngay một tin nhắn dài cho ai đó. Có thể là một người bạn cũ, một người thân yêu, hoặc thậm chí là một người mà bạn đã mất liên lạc từ lâu. Bạn ngồi xuống, mở điện thoại và bắt đầu gõ. Những cảm xúc, suy nghĩ, và những điều bạn đã muốn nói từ lâu cứ tuôn trào ra trên màn hình. Bạn trải lòng mình, không giấu giếm gì cả, cứ như thể đây là cơ hội cuối cùng để nói rõ lòng mình. Nhưng rồi, khi đọc lại những dòng tin nhắn ấy, bạn chần chừ. Liệu người đó có hiểu được những gì bạn muốn truyền tải? Liệu những lời này có thực sự cần thiết? Bạn cảm thấy bối rối, sợ hãi trước những khả năng mà một tin nhắn gửi đi có thể mang lại. Và rồi, chỉ với một cú chạm nhẹ, tất cả biến mất. Bạn xóa hết, để lại một khoảng trống đầy suy tư và tiếc nuối.",
+        "definition_text": "Đây là cảm giác khi bạn đã dồn hết tâm tư vào một tin nhắn nhưng lại không đủ can đảm để gửi đi.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Unsent message",
+        "hook": "Có những nỗi buồn không có tên, chỉ biết nó hay ghé đúng lúc trời vừa tắt nắng...",
+        "story_text": "Có những nỗi buồn không có tên, chỉ biết nó hay ghé đúng lúc trời vừa tắt nắng mà chưa kịp bật đèn. Đêm qua tôi ngồi trước màn hình máy tính, mở khung chat với một người đã lâu không nói chuyện. Ngón tay tôi lướt nhẹ trên bàn phím, từng chữ từng chữ nối dài thành một đoạn tin nhắn. Tôi viết về những điều muốn chia sẻ, những câu hỏi chưa kịp hỏi, cả những lời xin lỗi chưa bao giờ dám nói. Đọc lại, tôi ngồi lặng một lúc lâu, nhìn dòng chữ sáng rực trên nền tối. Rồi, như một thói quen cũ, tôi xóa hết. Bóng tối lặng lẽ phủ kín căn phòng, chỉ còn tiếng đồng hồ kêu tích tắc nhắc nhở thời gian vẫn trôi. Đôi khi, viết ra rồi xóa đi lại là cách duy nhất để giữ cảm giác đó cho riêng mình, không để nó trôi đi mãi mãi.",
+        "definition_text": "Đây là cảm giác khi gõ một đoạn tin nhắn dài cho ai đó rồi xóa hết, giữ lại chỉ là khoảng lặng...",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t14_letting_go",
+      "title_word": "Letting go",
+      "group": "Nuối tiếc & chữa lành",
+      "prompt": "Dọn lại một chiếc hộp cũ, quyết định bỏ bớt những thứ không còn cần giữ.",
+      "script_a": {
+        "title_word": "Buông bỏ",
+        "hook": "Có những thứ trong chiếc hộp cũ, đã đến lúc ta nên để lại quá khứ.",
+        "story_text": "Tôi vừa mở nắp một chiếc hộp đã lâu không đụng tới. Những tấm ảnh cũ, thư viết tay, và những món đồ lưu niệm chen chúc bên trong, gợi nhớ về một thời đã qua. Có những thứ khiến tôi mỉm cười, nhưng cũng có những món gợi nhớ những kỷ niệm buồn. Tôi chợt nhận ra rằng, giữ chúng mãi chỉ làm nặng lòng thêm. \n\nTừng món đồ được nhấc lên, tôi tự hỏi liệu chúng còn ý nghĩa gì với hiện tại của mình. Một tấm ảnh với người bạn đã lâu không gặp, một chiếc vòng tay đã đứt, một quyển sổ ghi đầy những kế hoạch chưa bao giờ thực hiện. Tất cả đều chứa đựng một phần ký ức, nhưng không phải tất cả đều cần mang theo.\n\nCuối cùng, tôi quyết định giữ lại những gì thực sự quan trọng, và buông bỏ phần còn lại. Thật nhẹ nhõm khi biết rằng, bằng cách buông bỏ quá khứ, tôi đang mở ra không gian cho những điều mới mẻ hơn trong cuộc sống.",
+        "definition_text": "Đây là cảm giác khi bạn quyết định từ bỏ những gì không còn cần thiết, để tạo không gian cho những điều quan trọng hơn.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Letting go",
+        "hook": "Lạ thật, tôi không nhớ rõ mặt người ấy, nhưng lại nhớ mùi cà phê hôm đó...",
+        "story_text": "Chiều nay, tôi quyết định dọn lại chiếc hộp cũ. Chiếc hộp nằm im lìm trong góc tủ, phủ đầy bụi. Mở nắp, tôi thấy mấy chiếc vé xem phim đã nhòe mực, vài chiếc thiệp sinh nhật từ bạn bè cũ, và một chiếc áo khoác đã lỗi thời. Lạ thật, tôi không nhớ rõ mặt người ấy, nhưng lại nhớ mùi cà phê hôm đó, khi chúng tôi còn ngồi tán gẫu không ngớt. Từng món đồ nhỏ nhắn, từng mẩu ký ức hiện lên rõ nét. Có những thứ giữ lại chỉ vì quen, nhưng giờ đã đến lúc nói lời tạm biệt. Tôi nhặt từng món, ngắm một lần cuối rồi nhẹ nhàng đặt sang bên. Cảm giác nhẹ nhõm lạ thường, như thể từng món đồ cũ rời đi cùng những kỷ niệm đã qua. Mọi thứ đều có lúc phải buông, để nhường chỗ cho những điều mới mẻ hơn. Đôi khi, lớn lên chỉ là học cách ngồi yên với những câu hỏi chẳng có đáp án...",
+        "definition_text": "Đây là cảm giác buông bỏ, khi lòng nhẹ nhõm vì không còn níu giữ những thứ đã qua.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      }
+    },
+    {
+      "topic_id": "t15_becoming_older",
+      "title_word": "Becoming older",
+      "group": "Nuối tiếc & chữa lành",
+      "prompt": "Nhìn gương và nhận ra mình đã bắt đầu giống cha mẹ ở vài thói quen nhỏ.",
+      "script_a": {
+        "title_word": "Becoming older",
+        "hook": "Phải mất đúng một phút nhìn gương, tôi mới nhận ra mình đã bắt đầu giống cha mẹ...",
+        "story_text": "Sáng nay, lúc nhìn vào gương, tôi thấy một khuôn mặt có chút quen quen. Đôi mắt có vài nếp nhăn, nụ cười nhếch lên theo một cách rất riêng. Lạ thật, sao mà giống cha quá. Tôi đứng đó một lúc lâu, chỉ để ngắm mình và tự hỏi: từ khi nào mình đã bắt đầu giống cha mẹ đến vậy? Có lẽ là từ những ngày cuối tuần, khi tôi tự động dọn dẹp nhà cửa, chăm chút từng góc nhỏ. Hay là khi tôi bắt đầu uống trà vào mỗi sáng, như cha mẹ vẫn thường làm. Rồi những lúc đi siêu thị, tôi cẩn thận chọn từng món đồ, nhớ từng điều nhỏ nhặt mà cha mẹ đã dạy. Những thói quen nhỏ bé, từng chút một, dần làm nên một phần con người tôi bây giờ. Cuối cùng, tôi nhận ra rằng, việc trở nên giống cha mẹ không chỉ là ngoại hình, mà còn là cách sống, cách yêu thương và chăm sóc mọi thứ xung quanh.",
+        "definition_text": "Đây là cảm giác nhận ra từng chút một, mình đã bắt đầu giống cha mẹ trong những thói quen hàng ngày.",
+        "format_id": "mot_cau_chuyen_ngan",
+        "claims_to_verify": []
+      },
+      "script_b": {
+        "title_word": "Trưởng thành",
+        "hook": "Bạn đã bao giờ nhìn vào gương và nhận ra mình đang dần giống cha mẹ hơn chưa?",
+        "story_text": "Một buổi sáng, khi đang vội vã chuẩn bị đi làm, tôi bất chợt nhìn vào gương và nhận thấy một điều thú vị. Cách tôi chải tóc, cách tôi mỉm cười, thậm chí cả cách tôi cau mày khi suy nghĩ đều gợi nhớ đến hình ảnh của cha tôi. Ban đầu, tôi hơi ngạc nhiên và có chút bối rối. Tôi không ngờ rằng những thói quen nhỏ nhặt ấy lại có thể ảnh hưởng đến mình đến vậy. Rồi tôi chợt nhớ lại những lần cha dạy tôi cách thắt cà vạt, cách ông cẩn thận kiểm tra từng chi tiết nhỏ trước khi ra khỏi nhà. Những điều đó đã ăn sâu vào tiềm thức của tôi lúc nào không hay. Giờ đây, tôi chợt nhận ra rằng, việc trở nên giống cha mẹ không chỉ là về ngoại hình mà còn là về những giá trị và thói quen mà họ đã truyền lại. Điều này khiến tôi cảm thấy gần gũi hơn với gia đình và hiểu được rằng, mình đã trưởng thành thật rồi.",
+        "definition_text": "Đây là cảm giác ngạc nhiên và đôi khi xúc động khi nhận ra rằng mình đang dần trở thành phiên bản của cha mẹ, từ những thói quen nhỏ nhặt nhất.",
+        "format_id": "ScriptWriterOutput",
+        "claims_to_verify": [
+          "Nhận ra mình giống cha mẹ qua các thói quen nhỏ.",
+          "Tác động của cha mẹ vào tiềm thức con cái.",
+          "Sự trưởng thành thể hiện qua việc tiếp nhận giá trị gia đình."
+        ]
+      }
+    }
+  ]
+}

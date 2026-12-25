@@ -1,0 +1,37 @@
+{
+  "channel_id": "sketch_feelings",
+  "version": 2,
+  "calibration_note": "Hiệu chuẩn từ 30 script người chấm tay (MAE 0.573, Pearson 0.771): siết chặt anti_slop (+0.83 bias), voice_match (+0.83 bias), và hook_strength (+0.73 bias + thêm kiểm tra liên kết hook-thân bài).",
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "description": "1 = lệch hẳn/lỗi nặng; 2 = yếu; 3 = mức trung bình (mặc định cho bài ổn); 4 = hay rõ rệt; 5 = xuất sắc hiếm gặp, đúng giọng tác giả."
+  },
+  "criteria": [
+    {
+      "id": "voice_match",
+      "label": "Đúng giọng kênh",
+      "description": "Chấm nghiêm khắc: chỉ cho 4–5 nếu thật sự nghe như lời thủ thỉ mộc mạc, trầm tư của chủ kênh (xưng tôi/mình). Giọng hơi sến, gồng thơ, hoặc trơn tru kiểu AI chỉ được 2–3 điểm."
+    },
+    {
+      "id": "hook_strength",
+      "label": "Hook mở đầu & liên kết",
+      "description": "1–2 câu đầu phải đủ gợi tò mò/hình ảnh VÀ chi tiết chính trong hook BẮT BUỘC phải được khai thác làm trọng tâm cảm xúc trong phần nội dung. Nếu hook hay nhưng tách rời hoặc bỏ quên chi tiết trong thân bài, tối đa 2 điểm. Nếu hook chung chung/sáo rỗng, tối đa 2 điểm."
+    },
+    {
+      "id": "specificity",
+      "label": "Chi tiết cụ thể",
+      "description": "Có cảnh thật, âm thanh, mùi vị, hành động nhỏ — không nói triết lý suông. Bài chỉ tả cảm xúc trừu tượng tối đa 2 điểm."
+    },
+    {
+      "id": "anti_slop",
+      "label": "Không sáo rỗng AI",
+      "description": "Chấm rất nghiêm khắc: trừ mạnh điểm nếu thấy cấu trúc lặp kiểu AI, triết lý đóng gói sẵn, câu kết dạy đời, hoặc dùng từ sáo (kể cả khi không nằm nguyên văn trong banned_phrases). Bài hơi 'văn mẫu bóng bẩy' chỉ được 2–3 điểm."
+    },
+    {
+      "id": "definition_clarity",
+      "label": "Phần định nghĩa",
+      "description": "Ngắn 1–2 câu, thuần Việt, không đọc từ tiếng Anh, chạm đúng cảm xúc vừa kể."
+    }
+  ]
+}

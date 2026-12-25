@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import EvalTab from './EvalTab.jsx';
 
 const TABS = [
   { id: 'style', label: 'Style Profile' },
@@ -6,6 +7,7 @@ const TABS = [
   { id: 'formats', label: 'Format Pool' },
   { id: 'base', label: 'Quy tắc chung (base.json)' },
   { id: 'retrieve', label: 'Truy xuất ví dụ' },
+  { id: 'eval', label: 'Eval & Blind Test' },
   { id: 'history', label: 'Lịch sử phiên bản' },
 ];
 
@@ -595,6 +597,8 @@ export default function App() {
             ))}
           </div>
         )}
+
+        {tab === 'eval' && <EvalTab channelId={channelId} notify={notify} />}
 
         {tab === 'history' && (
           <div className="card">

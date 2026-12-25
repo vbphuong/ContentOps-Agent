@@ -1,0 +1,275 @@
+{
+  "channel_id": "sketch_feelings",
+  "pairs": {
+    "t01_nostalgia": {
+      "winner": "a",
+      "scores_a": {
+        "voice_match": 4,
+        "hook_strength": 2,
+        "anti_slop": 4,
+        "definition_clarity": 3,
+        "specificity": 5
+      },
+      "scores_b": {
+        "voice_match": 2,
+        "hook_strength": 1,
+        "specificity": 3,
+        "anti_slop": 2,
+        "definition_clarity": 4
+      },
+      "note": ""
+    },
+    "t02_kenopsia": {
+      "winner": "b",
+      "scores_a": {
+        "definition_clarity": 4,
+        "anti_slop": 2,
+        "voice_match": 2,
+        "hook_strength": 1,
+        "specificity": 3
+      },
+      "scores_b": {
+        "hook_strength": 5,
+        "voice_match": 4,
+        "specificity": 3,
+        "anti_slop": 4,
+        "definition_clarity": 5
+      },
+      "note": ""
+    },
+    "t03_anemoia": {
+      "winner": "b",
+      "scores_a": {
+        "hook_strength": 1,
+        "voice_match": 1,
+        "specificity": 3,
+        "anti_slop": 3,
+        "definition_clarity": 3
+      },
+      "scores_b": {
+        "definition_clarity": 3,
+        "voice_match": 4,
+        "specificity": 3,
+        "hook_strength": 5,
+        "anti_slop": 3
+      },
+      "note": ""
+    },
+    "t04_sonder": {
+      "winner": "b",
+      "scores_a": {
+        "hook_strength": 1,
+        "voice_match": 2,
+        "specificity": 3,
+        "anti_slop": 2,
+        "definition_clarity": 5
+      },
+      "scores_b": {
+        "hook_strength": 2,
+        "voice_match": 4,
+        "specificity": 4,
+        "anti_slop": 4,
+        "definition_clarity": 5
+      },
+      "note": ""
+    },
+    "t05_loneliness_in_crowd": {
+      "winner": "a",
+      "scores_a": {
+        "hook_strength": 2,
+        "voice_match": 4,
+        "anti_slop": 4,
+        "specificity": 4,
+        "definition_clarity": 3
+      },
+      "scores_b": {
+        "voice_match": 1,
+        "hook_strength": 1,
+        "anti_slop": 2,
+        "specificity": 3,
+        "definition_clarity": 3
+      },
+      "note": ""
+    },
+    "t06_fading_friendship": {
+      "winner": "a",
+      "scores_a": {
+        "definition_clarity": 5,
+        "voice_match": 5,
+        "specificity": 5,
+        "anti_slop": 4,
+        "hook_strength": 4
+      },
+      "scores_b": {
+        "definition_clarity": 5,
+        "specificity": 4,
+        "hook_strength": 1,
+        "voice_match": 2,
+        "anti_slop": 2
+      },
+      "note": "Phần hook của script A rất hay, nhưng đề cập tiếng quạt trần ở hook, sau đó nội dung không giải thích chi tiết này. "
+    },
+    "t07_sunday_scaries": {
+      "winner": "a",
+      "scores_a": {
+        "hook_strength": 5,
+        "anti_slop": 4,
+        "specificity": 5,
+        "voice_match": 4,
+        "definition_clarity": 4
+      },
+      "scores_b": {
+        "hook_strength": 1,
+        "definition_clarity": 2,
+        "voice_match": 1,
+        "specificity": 2,
+        "anti_slop": 4
+      },
+      "note": ""
+    },
+    "t08_imposter_feeling": {
+      "winner": "b",
+      "scores_a": {
+        "hook_strength": 2,
+        "anti_slop": 3,
+        "specificity": 4,
+        "definition_clarity": 4,
+        "voice_match": 1
+      },
+      "scores_b": {
+        "definition_clarity": 4,
+        "hook_strength": 5,
+        "voice_match": 4,
+        "specificity": 3,
+        "anti_slop": 3
+      },
+      "note": ""
+    },
+    "t09_overthinking_2am": {
+      "winner": "b",
+      "scores_a": {
+        "hook_strength": 2,
+        "specificity": 2,
+        "definition_clarity": 4,
+        "anti_slop": 3,
+        "voice_match": 1
+      },
+      "scores_b": {
+        "definition_clarity": 3,
+        "hook_strength": 2,
+        "specificity": 4,
+        "anti_slop": 4,
+        "voice_match": 4
+      },
+      "note": "Hook của script B khá sáo rỗng, không gây tò mò để người nghe tiếp tục ở lại xem nội dung"
+    },
+    "t10_chrysalism": {
+      "winner": "b",
+      "scores_a": {
+        "hook_strength": 1,
+        "definition_clarity": 5,
+        "specificity": 4,
+        "anti_slop": 4,
+        "voice_match": 2
+      },
+      "scores_b": {
+        "hook_strength": 3,
+        "voice_match": 4,
+        "definition_clarity": 3,
+        "specificity": 4,
+        "anti_slop": 3
+      },
+      "note": ""
+    },
+    "t11_petrichor": {
+      "winner": "b",
+      "scores_a": {
+        "definition_clarity": 4,
+        "hook_strength": 1,
+        "voice_match": 2,
+        "specificity": 4,
+        "anti_slop": 3
+      },
+      "scores_b": {
+        "definition_clarity": 4,
+        "hook_strength": 3,
+        "voice_match": 4,
+        "specificity": 4,
+        "anti_slop": 4
+      },
+      "note": ""
+    },
+    "t12_solitude": {
+      "winner": "a",
+      "scores_a": {
+        "hook_strength": 5,
+        "voice_match": 4,
+        "specificity": 4,
+        "anti_slop": 4,
+        "definition_clarity": 3
+      },
+      "scores_b": {
+        "hook_strength": 1,
+        "definition_clarity": 5,
+        "voice_match": 2,
+        "anti_slop": 3,
+        "specificity": 4
+      },
+      "note": ""
+    },
+    "t13_unsent_message": {
+      "winner": "tie",
+      "scores_a": {
+        "hook_strength": 2,
+        "voice_match": 3,
+        "specificity": 4,
+        "anti_slop": 3,
+        "definition_clarity": 5
+      },
+      "scores_b": {
+        "definition_clarity": 3,
+        "voice_match": 4,
+        "hook_strength": 3,
+        "specificity": 4,
+        "anti_slop": 4
+      },
+      "note": "Hook của script B không liên quan đến nội dung"
+    },
+    "t14_letting_go": {
+      "winner": "b",
+      "scores_a": {
+        "hook_strength": 3,
+        "anti_slop": 2,
+        "specificity": 4,
+        "voice_match": 3,
+        "definition_clarity": 3
+      },
+      "scores_b": {
+        "voice_match": 5,
+        "hook_strength": 3,
+        "specificity": 5,
+        "definition_clarity": 5,
+        "anti_slop": 4
+      },
+      "note": ""
+    },
+    "t15_becoming_older": {
+      "winner": "tie",
+      "scores_a": {
+        "anti_slop": 2,
+        "definition_clarity": 3,
+        "hook_strength": 2,
+        "voice_match": 3,
+        "specificity": 3
+      },
+      "scores_b": {
+        "definition_clarity": 5,
+        "voice_match": 2,
+        "hook_strength": 1,
+        "specificity": 3,
+        "anti_slop": 2
+      },
+      "note": ""
+    }
+  }
+}

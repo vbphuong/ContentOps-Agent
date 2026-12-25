@@ -1,0 +1,332 @@
+{
+  "t01_nostalgia": {
+    "a": "styled",
+    "b": "baseline",
+    "judge_a": {
+      "voice_match": 5,
+      "hook_strength": 5,
+      "specificity": 5,
+      "anti_slop": 5,
+      "definition_clarity": 5,
+      "avg_score": 5.0,
+      "reasoning": "Kịch bản này hoàn toàn phù hợp với giọng kênh, mở đầu bằng một câu hook rất thơ và gợi cảm xúc. Câu chuyện cụ thể, chi tiết với hình ảnh sống động như \"cánh cửa sắt đã nhuốm màu thời gian\", \"tiếng chuông reo vang\", \"tiếng ve kêu râm ran\". Không có cụm từ sáo rỗng hay dạy đời, và phần định nghĩa ngắn gọn, chạm đúng cảm xúc vừa kể. Đây là một kịch bản xuất sắc, đạt điểm tối đa ở mọi tiêu chí."
+    },
+    "judge_b": {
+      "voice_match": 4,
+      "hook_strength": 2,
+      "specificity": 4,
+      "anti_slop": 4,
+      "definition_clarity": 3,
+      "avg_score": 3.4,
+      "reasoning": "The script captures the nostalgic tone well, with a personal and reflective voice that matches the channel's style. The hook, however, is somewhat generic and lacks the poetic or sensory imagery needed to truly captivate. The story section is rich in specific details, painting a vivid picture of the school and the memories associated with it. It avoids clichéd phrases and maintains a natural, conversational tone. The definition is clear and concise, though it could be more emotionally resonant. Overall, the script is strong but could benefit from a more engaging hook."
+    }
+  },
+  "t02_kenopsia": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.8,
+      "reasoning": "The script captures the theme of kenopsia with a relatable scenario, but it lacks the poetic touch and sensory details that would make it more engaging. The hook is straightforward but doesn't evoke strong imagery or emotions. The story provides a clear picture of the setting but could benefit from more specific sensory details to enhance the atmosphere. The definition is concise and clear, but the overall script feels somewhat generic and could be more aligned with the channel's introspective voice."
+    },
+    "judge_b": {
+      "voice_match": 4,
+      "hook_strength": 4,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.2,
+      "reasoning": "Kịch bản này có giọng văn trầm tư, tự nhiên, phù hợp với phong cách của kênh. Hook mở đầu tạo được sự chú ý với hình ảnh hành lang tối và âm thanh tưởng tượng, khá mạnh mẽ. Câu chuyện có nhiều chi tiết cụ thể như \"bảng đen\", \"bụi phấn\", \"tiếng cười\", giúp người xem hình dung rõ ràng. Không có cụm từ sáo rỗng hay dạy đời, giữ được sự chân thật. Phần định nghĩa ngắn gọn, dễ hiểu, nhưng có thể thêm chút cảm xúc để chạm sâu hơn vào tâm trạng người xem."
+    }
+  },
+  "t03_anemoia": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 2,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 2,
+      "definition_clarity": 3,
+      "avg_score": 2.4,
+      "reasoning": "The script attempts to capture the essence of anemoia but falls short in several areas. The voice match is somewhat generic and lacks the personal, introspective tone typical of the channel. The hook is a direct question that doesn't evoke strong imagery or emotion. Specificity is present in the examples given, like jazz music and black-and-white films, but these are somewhat clichéd and lack unique sensory details. The script contains some clichéd phrases and lacks originality, impacting the anti-slop score. The definition is clear but could be more emotionally resonant. Overall, the script is functional but lacks the depth and personal touch expected for a higher score."
+    },
+    "judge_b": {
+      "voice_match": 5,
+      "hook_strength": 5,
+      "specificity": 5,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.8,
+      "reasoning": "Kịch bản này rất phù hợp với giọng kênh, mang lại cảm giác trầm tư và tự nhiên. Hook mở đầu rất mạnh, tạo hình ảnh rõ ràng và cảm xúc sâu sắc. Câu chuyện cụ thể với các chi tiết như \"tiếng đĩa than rè khẽ\", \"ánh nắng vàng nhạt\", \"giọng hát xưa cũ\" giúp người xem dễ dàng hình dung và cảm nhận. Không có cụm từ sáo rỗng hay dạy đời, giữ được sự chân thật và gần gũi. Phần định nghĩa ngắn gọn, rõ ràng, nhưng có thể thêm chút cảm xúc để chạm sâu hơn vào tâm hồn người xem."
+    }
+  },
+  "t04_sonder": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.8,
+      "reasoning": "Kịch bản có giọng văn khá tự nhiên, nhưng chưa thực sự trầm tư và thủ thỉ như yêu cầu của kênh. Hook mở đầu không đủ mạnh để gây ấn tượng, chỉ là một câu hỏi chung chung. Câu chuyện có một số chi tiết cụ thể về những người đi đường, nhưng vẫn còn khá mơ hồ và thiếu hình ảnh giác quan rõ nét. Không có cụm từ sáo rỗng, nhưng phần định nghĩa còn hơi dài và chưa chạm đúng cảm xúc sâu sắc. Tổng thể, kịch bản ổn nhưng chưa nổi bật."
+    },
+    "judge_b": {
+      "voice_match": 4,
+      "hook_strength": 3,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.0,
+      "reasoning": "Kịch bản này khá phù hợp với giọng kênh, mang tính trầm tư và tự nhiên. Hook mở đầu có hình ảnh nhưng chưa đủ mạnh để gây ấn tượng sâu sắc. Câu chuyện cụ thể, có chi tiết về âm thanh và hành động của những người xung quanh, tạo cảm giác chân thực. Không có cụm từ sáo rỗng, giữ được sự chân thành và không dạy đời. Phần định nghĩa ngắn gọn, rõ ràng, chạm đúng cảm xúc vừa kể."
+    }
+  },
+  "t05_loneliness_in_crowd": {
+    "a": "styled",
+    "b": "baseline",
+    "judge_a": {
+      "voice_match": 4,
+      "hook_strength": 4,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.2,
+      "reasoning": "The script captures the essence of the channel's voice with a reflective and personal tone, using first-person narration effectively. The hook is strong, creating a vivid contrast between the bustling crowd and the narrator's sense of isolation, drawing the viewer in. Specific details like the sound of the spoon and the sunlight add depth to the scene. The script avoids clichés and maintains a genuine, introspective quality. The definition is clear and concise, aligning well with the emotions described. Overall, the script is well-crafted and resonates with the channel's style."
+    },
+    "judge_b": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.8,
+      "reasoning": "Giọng văn khá tự nhiên nhưng chưa thực sự trầm tư, thiếu sự thủ thỉ tâm sự. Hook mở đầu không đủ mạnh, chỉ là một câu hỏi chung chung. Câu chuyện có chi tiết cụ thể về quán cà phê, nhưng chưa đủ sâu sắc để tạo cảm giác mạnh. Không có cụm sáo rỗng rõ rệt, nhưng phần định nghĩa hơi dài dòng và không chạm đúng cảm xúc vừa kể."
+    }
+  },
+  "t06_fading_friendship": {
+    "a": "styled",
+    "b": "baseline",
+    "judge_a": {
+      "voice_match": 5,
+      "hook_strength": 5,
+      "specificity": 5,
+      "anti_slop": 5,
+      "definition_clarity": 5,
+      "avg_score": 5.0,
+      "reasoning": "Kịch bản này hoàn toàn phù hợp với giọng kênh, mở đầu bằng hình ảnh âm thanh cụ thể và gợi cảm xúc mạnh mẽ. Câu chuyện được kể một cách tự nhiên, không triết lý suông, không sáo rỗng, và phần định nghĩa ngắn gọn, chạm đúng cảm xúc. Tất cả các tiêu chí đều được đáp ứng xuất sắc."
+    },
+    "judge_b": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.8,
+      "reasoning": "The script captures the essence of a fading friendship without conflict, aligning with the channel's introspective tone. However, the hook is weak and lacks sensory imagery or a compelling pause. The story provides a relatable scenario but could benefit from more specific details or actions to evoke stronger emotions. The script avoids clichés and maintains a conversational tone, but the definition could be more emotionally resonant. Overall, it is a decent attempt but lacks the depth and poetic touch expected from the channel."
+    }
+  },
+  "t07_sunday_scaries": {
+    "a": "styled",
+    "b": "baseline",
+    "judge_a": {
+      "voice_match": 4,
+      "hook_strength": 5,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.4,
+      "reasoning": "Kịch bản này có giọng văn trầm tư, tự nhiên và phù hợp với phong cách của kênh. Hook mở đầu rất mạnh, tạo cảm giác thơ mộng và gợi hình ảnh rõ ràng. Câu chuyện có chi tiết cụ thể về cảnh hoàng hôn, cảm giác se lạnh, và những suy nghĩ về công việc, tạo nên một bức tranh sống động. Không có cụm từ sáo rỗng hay dạy đời, giữ được sự chân thật và gần gũi. Phần định nghĩa ngắn gọn, rõ ràng, nhưng có thể thêm chút cảm xúc để chạm sâu hơn vào tâm trạng người xem."
+    },
+    "judge_b": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 2,
+      "definition_clarity": 3,
+      "avg_score": 2.6,
+      "reasoning": "Kịch bản có giọng điệu khá tự nhiên nhưng chưa thực sự trầm tư hay thủ thỉ như yêu cầu của kênh. Hook mở đầu không đủ mạnh để thu hút người xem, chỉ là một câu hỏi chung chung. Câu chuyện có một số chi tiết cụ thể như \"tách trà nóng\" và \"bộ phim yêu thích\", nhưng phần lớn vẫn mang tính triết lý suông. Kịch bản chứa một số cụm từ sáo rỗng như \"hãy nhớ, bạn không đơn độc\" và \"biến cảm giác này thành động lực\". Phần định nghĩa rõ ràng nhưng sử dụng từ tiếng Anh không cần thiết, có thể thay bằng từ thuần Việt.\""
+    }
+  },
+  "t08_imposter_feeling": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 2,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.6,
+      "reasoning": "The script starts with a question that is somewhat engaging but lacks the poetic or sensory depth typical of the channel's voice. The story provides a relatable scenario but remains generic without vivid details or sensory elements. It avoids clichés and AI-like phrases, maintaining a conversational tone. The definition is clear and concise, aligning with the channel's style, but overall, the script lacks the depth and specificity needed to fully capture the channel's unique voice."
+    },
+    "judge_b": {
+      "voice_match": 4,
+      "hook_strength": 4,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.2,
+      "reasoning": "Kịch bản này có giọng văn trầm tư, tự nhiên và đời thường, phù hợp với phong cách của kênh. Hook mở đầu khá mạnh, tạo cảm giác lạc lõng giữa đám đông, gợi hình ảnh rõ ràng. Câu chuyện cụ thể với chi tiết về bài luận và cảm giác hoài nghi, tạo nên một bức tranh sống động. Không có cụm từ sáo rỗng hay dạy đời, giữ được sự chân thật. Phần định nghĩa ngắn gọn, dễ hiểu, nhưng có thể thêm chút cảm xúc để chạm đến người xem hơn."
+    }
+  },
+  "t09_overthinking_2am": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 4,
+      "hook_strength": 3,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.0,
+      "reasoning": "Kịch bản này khá phù hợp với giọng kênh, thể hiện sự trầm tư và tự nhiên. Hook mở đầu có câu hỏi gây tò mò nhưng chưa đủ mạnh để tạo sự khựng lại. Phần mô tả chi tiết về căn phòng tối và suy nghĩ hỗn loạn vào ban đêm rất cụ thể và sống động, giúp người xem dễ dàng hình dung. Kịch bản tránh được các cụm từ sáo rỗng và không có dấu hiệu của văn mẫu AI. Phần định nghĩa ngắn gọn, rõ ràng, chạm đúng cảm xúc của câu chuyện vừa kể."
+    },
+    "judge_b": {
+      "voice_match": 4,
+      "hook_strength": 3,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.0,
+      "reasoning": "Kịch bản này khá phù hợp với giọng kênh, thể hiện qua cách kể chuyện trầm tư và tự nhiên. Hook mở đầu có hình ảnh nhưng chưa thực sự gây ấn tượng mạnh. Câu chuyện có nhiều chi tiết cụ thể như \"quạt quay đều\", \"đèn đường hắt qua ô cửa sổ\", tạo cảm giác chân thực và gần gũi. Không có cụm từ sáo rỗng, giữ được sự chân thành và không dạy đời. Phần định nghĩa ngắn gọn, rõ ràng, chạm đúng cảm xúc đã kể."
+    }
+  },
+  "t10_chrysalism": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 3,
+      "definition_clarity": 4,
+      "avg_score": 3.0,
+      "reasoning": "The script captures the essence of the channel's voice to some extent, with a personal and reflective tone. However, the hook is weak and lacks the poetic or sensory imagery needed to captivate the audience immediately. The story provides some specific sensory details, like the sound of rain and the warmth of the blanket, but could benefit from more vivid imagery or unique personal anecdotes. The script avoids clichés and overly philosophical statements, maintaining a natural tone. The definition is clear and concise, effectively conveying the concept of 'chrysalism' in a relatable manner."
+    },
+    "judge_b": {
+      "voice_match": 4,
+      "hook_strength": 4,
+      "specificity": 5,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.4,
+      "reasoning": "The script captures the channel's voice well, with a personal and introspective tone. The hook is engaging, creating a vivid image of warmth and nostalgia. Specific details like the sound of rain and the dim light enhance the sensory experience. The script avoids clichés and maintains a natural flow. The definition is clear and concise, though it could be slightly more evocative. Overall, the script effectively conveys the theme and emotion of 'chrysalism.'"
+    }
+  },
+  "t11_petrichor": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 4,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 3.0,
+      "reasoning": "Kịch bản có giọng văn khá tự nhiên và gần gũi, nhưng chưa hoàn toàn đạt được sự trầm tư và thủ thỉ như yêu cầu của kênh. Hook mở đầu khá nhạt, không đủ mạnh để gây ấn tượng ngay lập tức. Tuy nhiên, phần kể chuyện có chi tiết cụ thể, tạo được hình ảnh rõ ràng về cảnh vật và cảm giác. Phần định nghĩa ngắn gọn nhưng chưa chạm đúng cảm xúc vừa kể, vì nó chỉ đơn thuần mô tả mà không gợi cảm xúc sâu sắc."
+    },
+    "judge_b": {
+      "voice_match": 5,
+      "hook_strength": 4,
+      "specificity": 5,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.6,
+      "reasoning": "Kịch bản này rất phù hợp với giọng kênh, sử dụng ngôn ngữ trầm tư, tự nhiên và đời thường. Hook mở đầu có sức hút, gợi cảm giác nhớ nhung và tò mò. Câu chuyện cụ thể, chi tiết với hình ảnh mùi đất ẩm, mái hiên, và những giọt nước đọng trên tóc, tạo nên một bức tranh sống động. Không có cụm từ sáo rỗng hay dạy đời, giữ được sự chân thành và gần gũi. Phần định nghĩa ngắn gọn, rõ ràng, nhưng có thể thêm chút cảm xúc để chạm sâu hơn vào lòng người đọc."
+    }
+  },
+  "t12_solitude": {
+    "a": "styled",
+    "b": "baseline",
+    "judge_a": {
+      "voice_match": 5,
+      "hook_strength": 4,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 5,
+      "avg_score": 4.6,
+      "reasoning": "Kịch bản này rất phù hợp với giọng kênh, thể hiện qua cách xưng hô và cách kể chuyện trầm tư, tự nhiên. Hook mở đầu khá mạnh, gợi cảm giác buồn man mác khi trời tắt nắng. Câu chuyện có chi tiết cụ thể như \"ánh sáng vàng rực rỡ dần tắt\", \"tiếng lá xào xạc nhè nhẹ\", giúp người xem dễ dàng hình dung và cảm nhận. Không có cụm từ sáo rỗng hay dạy đời, giữ được sự chân thành và gần gũi. Phần định nghĩa ngắn gọn, rõ ràng, chạm đúng cảm xúc vừa kể, không sử dụng từ tiếng Anh."
+    },
+    "judge_b": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 2,
+      "definition_clarity": 3,
+      "avg_score": 2.6,
+      "reasoning": "Kịch bản này có giọng văn khá tự nhiên nhưng chưa thực sự trầm tư và thủ thỉ như yêu cầu của kênh. Hook mở đầu không đủ mạnh để gây ấn tượng, chỉ là một câu hỏi chung chung. Câu chuyện có một số chi tiết cụ thể như \"tiếng lá cây xào xạc trong gió\", nhưng vẫn còn nhiều đoạn triết lý suông và sáo rỗng như \"cuộc sống hối hả ngày nay\". Phần định nghĩa khá rõ ràng nhưng chưa chạm đúng cảm xúc vừa kể, vẫn còn hơi lý thuyết."
+    }
+  },
+  "t13_unsent_message": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 2,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.6,
+      "reasoning": "The script starts with a generic hook that lacks the poetic or sensory depth typical of the channel's style. The story is somewhat relatable but lacks specific sensory details or unique actions that would make it more vivid and engaging. It avoids clichéd phrases, which is good, but the overall narrative feels a bit generic and lacks the introspective, personal touch that would match the channel's voice. The definition is clear but doesn't evoke the emotional depth that the channel usually aims for."
+    },
+    "judge_b": {
+      "voice_match": 5,
+      "hook_strength": 4,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.4,
+      "reasoning": "Kịch bản này thể hiện đúng giọng kênh với sự trầm tư, tự nhiên và đời thường. Hook mở đầu khá mạnh, gợi cảm giác buồn không tên, nhưng có thể thêm chút hình ảnh giác quan để tăng sức hút. Câu chuyện cụ thể với hình ảnh ngón tay lướt trên bàn phím, ánh sáng màn hình, và tiếng đồng hồ tích tắc, tạo cảm giác chân thực. Không có cụm từ sáo rỗng hay dạy đời, giữ được sự tinh tế. Phần định nghĩa ngắn gọn, rõ ràng, chạm đúng cảm xúc vừa kể, nhưng có thể thêm chút hình ảnh để tăng độ sâu sắc."
+    }
+  },
+  "t14_letting_go": {
+    "a": "baseline",
+    "b": "styled",
+    "judge_a": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.8,
+      "reasoning": "Kịch bản này có giọng văn khá tự nhiên và gần gũi, nhưng chưa thực sự trầm tư và sâu sắc như giọng kênh yêu cầu. Hook mở đầu chưa đủ mạnh để gây ấn tượng, chỉ đơn giản là một câu khẳng định. Câu chuyện có chi tiết cụ thể về các món đồ trong hộp, nhưng thiếu sự miêu tả sâu sắc hơn về cảm giác khi chạm vào từng món đồ. Phần định nghĩa rõ ràng nhưng không chạm đúng cảm xúc vừa kể, thiếu sự kết nối cảm xúc mạnh mẽ. Tổng thể, kịch bản ổn nhưng chưa nổi bật."
+    },
+    "judge_b": {
+      "voice_match": 5,
+      "hook_strength": 5,
+      "specificity": 5,
+      "anti_slop": 5,
+      "definition_clarity": 5,
+      "avg_score": 5.0,
+      "reasoning": "Kịch bản này hoàn toàn phù hợp với giọng điệu của kênh, mang lại cảm giác trầm tư và tự nhiên. Hook mở đầu rất mạnh, gợi hình ảnh và cảm giác rõ ràng, khiến người xem muốn dừng lại và lắng nghe. Câu chuyện cụ thể với những chi tiết nhỏ như \"mùi cà phê\", \"vé xem phim nhòe mực\" tạo nên một bức tranh sống động và chân thực. Không có cụm từ sáo rỗng hay dạy đời, mọi thứ đều rất tự nhiên và chân thành. Phần định nghĩa ngắn gọn, xúc tích, chạm đúng cảm xúc vừa kể. Đây là một kịch bản xuất sắc, đạt điểm tối đa ở mọi tiêu chí."
+    }
+  },
+  "t15_becoming_older": {
+    "a": "styled",
+    "b": "baseline",
+    "judge_a": {
+      "voice_match": 4,
+      "hook_strength": 3,
+      "specificity": 4,
+      "anti_slop": 5,
+      "definition_clarity": 4,
+      "avg_score": 4.0,
+      "reasoning": "The script captures the channel's voice well, with a reflective and personal tone. The hook is decent but could be more vivid or surprising to truly captivate. Specificity is strong, with detailed descriptions of actions and habits that evoke a clear image. The script avoids clichés and maintains a natural, conversational style. The definition is concise and effectively ties back to the narrative, though it could be slightly more emotionally resonant."
+    },
+    "judge_b": {
+      "voice_match": 3,
+      "hook_strength": 2,
+      "specificity": 3,
+      "anti_slop": 3,
+      "definition_clarity": 3,
+      "avg_score": 2.8,
+      "reasoning": "The script has a personal and reflective tone, which matches the channel's voice to some extent, but it lacks the depth and subtlety seen in the reference hooks. The hook is straightforward but lacks the poetic or sensory imagery that would make it compelling. The story provides specific details about the narrator's realization, which adds some depth, but it could benefit from more vivid sensory descriptions. The script avoids clichés and overly philosophical statements, maintaining a conversational tone. The definition is clear and concise, but it doesn't evoke the emotional depth that could enhance the narrative."
+    }
+  }
+}

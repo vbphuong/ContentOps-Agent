@@ -8,10 +8,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
-from src.config import PROFILES_DIR, list_channel_ids, load_channel_config, load_settings
+from src.config import PROFILES_DIR, ROOT_DIR, list_channel_ids, load_channel_config, load_settings
 from src.db import DocumentRecord, StyleProfileRecord, get_session_factory, init_db
+from src.evals.run_eval import compute_eval_summary
 from src.knowledge.distill import load_base_rules, save_profile_version
 from src.knowledge.retrieval import retrieve_similar_documents
+
+
+EVALS_DIR = ROOT_DIR / "evals"
 
 
 app = FastAPI(title="ContentOps-Agent API", version="0.2.0")
@@ -226,3 +230,70 @@ def search_similar_documents(channel_id: str, payload: RetrieveRequest) -> dict[
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {"query": payload.query, "results": hits}
+
+
+class EvalRatingPayload(BaseModel):
+    topic_id: str
+    winner: str = Field(pattern="^(a|b|tie)$")
+    scores_a: dict[str, int] = Field(default_factory=dict)
+    scores_b: dict[str, int] = Field(default_factory=dict)
+    note: str = ""
+
+
+@app.get("/api/channels/{channel_id}/eval")
+def get_blind_eval(channel_id: str) -> dict[str, Any]:
+    blind_path = EVALS_DIR / f"{channel_id}_blind_eval.json"
+    rubric_path = EVALS_DIR / f"{channel_id}_rubric.json"
+    ratings_path = EVALS_DIR / f"{channel_id}_human_ratings.json"
+
+    if not blind_path.exists():
+        return {"ready": False, "items": [], "rubric": {}, "ratings": {"pairs": {}}}
+
+    blind_data = json.loads(blind_path.read_text(encoding="utf-8"))
+    rubric_data = (
+        json.loads(rubric_path.read_text(encoding="utf-8")) if rubric_path.exists() else {}
+    )
+    ratings_data = (
+        json.loads(ratings_path.read_text(encoding="utf-8"))
+        if ratings_path.exists()
+        else {"pairs": {}}
+    )
+    return {
+        "ready": True,
+        "meta": {
+            "topic_count": blind_data.get("topic_count", 0),
+            "script_count": blind_data.get("script_count", 0),
+            "writer_model": blind_data.get("writer_model", ""),
+            "judge_model": blind_data.get("judge_model", ""),
+            "generated_at": blind_data.get("generated_at", ""),
+        },
+        "items": blind_data.get("items", []),
+        "rubric": rubric_data,
+        "ratings": ratings_data,
+    }
+
+
+@app.put("/api/channels/{channel_id}/eval/rating")
+def save_eval_rating(channel_id: str, payload: EvalRatingPayload) -> dict[str, Any]:
+    ratings_path = EVALS_DIR / f"{channel_id}_human_ratings.json"
+    if ratings_path.exists():
+        ratings_data = json.loads(ratings_path.read_text(encoding="utf-8"))
+    else:
+        ratings_data = {"channel_id": channel_id, "pairs": {}}
+
+    ratings_data.setdefault("pairs", {})[payload.topic_id] = {
+        "winner": payload.winner,
+        "scores_a": payload.scores_a,
+        "scores_b": payload.scores_b,
+        "note": payload.note,
+    }
+    ratings_path.write_text(
+        json.dumps(ratings_data, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return {"status": "saved", "rated_count": len(ratings_data["pairs"])}
+
+
+@app.get("/api/channels/{channel_id}/eval/summary")
+def get_eval_summary(channel_id: str) -> dict[str, Any]:
+    return compute_eval_summary(channel_id)

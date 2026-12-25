@@ -1,0 +1,97 @@
+{
+  "channel_id": "sketch_feelings",
+  "version": 1,
+  "source": "data/sketch_feelings/50_topics.md",
+  "topics": [
+    {
+      "id": "t01_nostalgia",
+      "title_word": "Nostalgia",
+      "group": "Thời gian & ký ức",
+      "prompt": "Gặp lại bạn cũ hoặc đi ngang ngôi trường xưa, nhớ một quá khứ biết chắc không thể quay lại."
+    },
+    {
+      "id": "t02_kenopsia",
+      "title_word": "Kenopsia",
+      "group": "Thời gian & ký ức",
+      "prompt": "Đứng trong một nơi từng đông vui (lớp học, văn phòng) lúc đã trống không."
+    },
+    {
+      "id": "t03_anemoia",
+      "title_word": "Anemoia",
+      "group": "Thời gian & ký ức",
+      "prompt": "Nhớ một thời đại hoặc nơi chốn mà mình chưa từng thực sự sống ở đó."
+    },
+    {
+      "id": "t04_sonder",
+      "title_word": "Sonder",
+      "group": "Con người & khoảng cách",
+      "prompt": "Ngồi kẹt xe và nhận ra ai đi ngang cũng có một cuộc đời riêng phức tạp như mình."
+    },
+    {
+      "id": "t05_loneliness_in_crowd",
+      "title_word": "Loneliness in a crowd",
+      "group": "Con người & khoảng cách",
+      "prompt": "Ngồi giữa quán cà phê đông nghẹt nhưng vẫn thấy mình tách biệt hẳn."
+    },
+    {
+      "id": "t06_fading_friendship",
+      "title_word": "Fading friendship",
+      "group": "Con người & khoảng cách",
+      "prompt": "Không cãi nhau, không giận hờn, chỉ là hai người dần ít nhắn tin hơn."
+    },
+    {
+      "id": "t07_sunday_scaries",
+      "title_word": "Sunday scaries",
+      "group": "Nội tâm khó gọi tên",
+      "prompt": "Tối Chủ nhật đang yên bình, bỗng chạnh lòng nhớ mai lại là thứ Hai."
+    },
+    {
+      "id": "t08_imposter_feeling",
+      "title_word": "Imposter feeling",
+      "group": "Nội tâm khó gọi tên",
+      "prompt": "Được khen giỏi, nhưng trong lòng vẫn sợ mọi người phát hiện mình không giỏi đến vậy."
+    },
+    {
+      "id": "t09_overthinking_2am",
+      "title_word": "Overthinking at 2 AM",
+      "group": "Nội tâm khó gọi tên",
+      "prompt": "Căn phòng tối yên tĩnh, nhưng đầu óc tự dựng lại hàng chục kịch bản cũ."
+    },
+    {
+      "id": "t10_chrysalism",
+      "title_word": "Chrysalism",
+      "group": "Yên bình & đời thường",
+      "prompt": "Nằm trong chăn ấm nghe tiếng mưa rơi ngoài cửa sổ."
+    },
+    {
+      "id": "t11_petrichor",
+      "title_word": "Petrichor",
+      "group": "Yên bình & đời thường",
+      "prompt": "Mùi đất ẩm sau cơn mưa đầu mùa gợi lại một chiều tan học cũ."
+    },
+    {
+      "id": "t12_solitude",
+      "title_word": "Solitude",
+      "group": "Yên bình & đời thường",
+      "prompt": "Ở một mình nhưng không hề cô đơn, mà thấy nhẹ nhõm như được thở sâu."
+    },
+    {
+      "id": "t13_unsent_message",
+      "title_word": "Unsent message",
+      "group": "Nuối tiếc & chữa lành",
+      "prompt": "Gõ một đoạn tin nhắn rất dài cho ai đó, đọc lại, rồi xóa hết."
+    },
+    {
+      "id": "t14_letting_go",
+      "title_word": "Letting go",
+      "group": "Nuối tiếc & chữa lành",
+      "prompt": "Dọn lại một chiếc hộp cũ, quyết định bỏ bớt những thứ không còn cần giữ."
+    },
+    {
+      "id": "t15_becoming_older",
+      "title_word": "Becoming older",
+      "group": "Nuối tiếc & chữa lành",
+      "prompt": "Nhìn gương và nhận ra mình đã bắt đầu giống cha mẹ ở vài thói quen nhỏ."
+    }
+  ]
+}
