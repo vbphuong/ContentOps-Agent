@@ -11,6 +11,9 @@ export default function PipelineTab({ channelId, notify }) {
   const [insight, setInsight] = useState('');
   const [editedDraft, setEditedDraft] = useState({ hook: '', story_text: '', definition_text: '' });
   const [rewriteFeedback, setRewriteFeedback] = useState('');
+  const [editingVideo, setEditingVideo] = useState(null);
+  const [dismissedError, setDismissedError] = useState('');
+  const [dismissedReadyId, setDismissedReadyId] = useState('');
 
   async function refreshLists() {
     if (!channelId) return;
@@ -100,6 +103,55 @@ export default function PipelineTab({ channelId, notify }) {
     }
   }
 
+  async function handleSaveVideoEdit() {
+    if (!editingVideo) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/videos/${encodeURIComponent(editingVideo.id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          idea: editingVideo.idea,
+          insight: editingVideo.insight,
+          format: editingVideo.format,
+          script: editingVideo.script,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Lưu thay đổi thất bại');
+      setEditingVideo(null);
+      await refreshLists();
+      notify('ok', `Đã cập nhật video ${data.id}.`);
+    } catch (err) {
+      notify('err', err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleDeleteVideo(video) {
+    const confirmed = window.confirm(
+      `Bạn chắc chắn muốn xóa video này?\n\n"${video.idea}"\n\nHành động này không thể hoàn tác.`,
+    );
+    if (!confirmed) return;
+
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/videos/${encodeURIComponent(video.id)}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Xóa video thất bại');
+      if (editingVideo?.id === video.id) setEditingVideo(null);
+      await refreshLists();
+      notify('ok', `Đã xóa video ${video.id}.`);
+    } catch (err) {
+      notify('err', err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const step = state?.pending_interrupt?.step;
 
   return (
@@ -132,7 +184,19 @@ export default function PipelineTab({ channelId, notify }) {
         )}
       </div>
 
-      {state?.error && <div className="banner err">{state.error}</div>}
+      {state?.error && dismissedError !== state.error && (
+        <div className="banner err">
+          <span>{state.error}</span>
+          <button
+            type="button"
+            className="banner-close"
+            aria-label="Đóng thông báo"
+            onClick={() => setDismissedError(state.error)}
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       {step === 'choose_idea' && (
         <div className="card">
@@ -325,9 +389,19 @@ export default function PipelineTab({ channelId, notify }) {
         </div>
       )}
 
-      {state?.status === 'ready' && !step && (
+      {state?.status === 'ready' && !step && dismissedReadyId !== state.video_id && (
         <div className="banner ok">
-          Video <strong>{state.video_id}</strong> đã được duyệt và lưu vào PostgreSQL với trạng thái <code>ready</code>.
+          <span>
+            Video <strong>{state.video_id}</strong> đã được duyệt và lưu vào PostgreSQL với trạng thái <code>ready</code>.
+          </span>
+          <button
+            type="button"
+            className="banner-close"
+            aria-label="Đóng thông báo"
+            onClick={() => setDismissedReadyId(state.video_id)}
+          >
+            ×
+          </button>
         </div>
       )}
 
@@ -337,12 +411,76 @@ export default function PipelineTab({ channelId, notify }) {
           <p className="muted">Chưa có video nào được duyệt. Mục tiêu Phase 4: hoàn thành 5 script liên tiếp.</p>
         )}
         {videos.map((v) => (
-          <div key={v.id} className="version-row">
-            <div>
-              <strong>{v.idea}</strong>
-              <div className="muted">{v.format || 'auto'} · Insight: {v.insight}</div>
+          <div key={v.id} className="item-card" style={{ marginBottom: 10 }}>
+            <div className="item-header" style={{ alignItems: 'flex-start', gap: 12 }}>
+              <div style={{ flex: 1 }}>
+                <strong>{v.idea}</strong>
+                <div className="muted" style={{ marginTop: 4 }}>
+                  {v.format || 'auto'} · Insight: {v.insight}
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexShrink: 0 }}>
+                <span className="badge">{v.status}</span>
+                <button
+                  className="btn btn-sm"
+                  disabled={busy}
+                  onClick={() => setEditingVideo({ ...v })}
+                >
+                  Sửa
+                </button>
+                <button
+                  className="btn btn-danger btn-sm"
+                  disabled={busy}
+                  onClick={() => handleDeleteVideo(v)}
+                >
+                  Xóa
+                </button>
+              </div>
             </div>
-            <span className="badge">{v.status}</span>
+
+            {editingVideo?.id === v.id && (
+              <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+                <div className="field">
+                  <label>Ý tưởng / Tiêu đề</label>
+                  <input
+                    value={editingVideo.idea || ''}
+                    onChange={(e) => setEditingVideo((p) => ({ ...p, idea: e.target.value }))}
+                  />
+                </div>
+                <div className="grid-2">
+                  <div className="field">
+                    <label>Format</label>
+                    <input
+                      value={editingVideo.format || ''}
+                      onChange={(e) => setEditingVideo((p) => ({ ...p, format: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Insight gốc</label>
+                    <input
+                      value={editingVideo.insight || ''}
+                      onChange={(e) => setEditingVideo((p) => ({ ...p, insight: e.target.value }))}
+                    />
+                  </div>
+                </div>
+                <div className="field">
+                  <label>Nội dung script</label>
+                  <textarea
+                    value={editingVideo.script || ''}
+                    onChange={(e) => setEditingVideo((p) => ({ ...p, script: e.target.value }))}
+                    style={{ minHeight: 220 }}
+                  />
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button className="btn btn-primary btn-sm" disabled={busy} onClick={handleSaveVideoEdit}>
+                    Lưu thay đổi
+                  </button>
+                  <button className="btn btn-sm" disabled={busy} onClick={() => setEditingVideo(null)}>
+                    Hủy
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         ))}
       </div>

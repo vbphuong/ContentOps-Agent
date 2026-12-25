@@ -338,6 +338,14 @@ def api_resume_pipeline(thread_id: str, body: ResumePipelinePayload) -> dict[str
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+class VideoUpdatePayload(BaseModel):
+    idea: str | None = None
+    insight: str | None = None
+    script: str | None = None
+    format: str | None = None
+    status: str | None = None
+
+
 @app.get("/api/channels/{channel_id}/videos")
 def list_channel_videos(channel_id: str) -> list[dict[str, Any]]:
     SessionLocal = _get_session_local()
@@ -356,9 +364,52 @@ def list_channel_videos(channel_id: str) -> list[dict[str, Any]]:
                 "id": v.id,
                 "idea": v.idea,
                 "insight": v.insight,
+                "script": v.script,
                 "format": v.format,
                 "status": v.status,
                 "created_at": v.created_at.isoformat(),
             }
             for v in rows
         ]
+
+
+@app.put("/api/videos/{video_id}")
+def update_video(video_id: str, body: VideoUpdatePayload) -> dict[str, Any]:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        video = session.get(VideoRecord, video_id)
+        if not video:
+            raise HTTPException(status_code=404, detail=f"Video not found: {video_id}")
+        if body.idea is not None:
+            video.idea = body.idea
+        if body.insight is not None:
+            video.insight = body.insight
+        if body.script is not None:
+            video.script = body.script
+        if body.format is not None:
+            video.format = body.format
+        if body.status is not None:
+            video.status = body.status
+        session.commit()
+        session.refresh(video)
+        return {
+            "id": video.id,
+            "idea": video.idea,
+            "insight": video.insight,
+            "script": video.script,
+            "format": video.format,
+            "status": video.status,
+            "created_at": video.created_at.isoformat(),
+        }
+
+
+@app.delete("/api/videos/{video_id}")
+def delete_video(video_id: str) -> dict[str, str]:
+    SessionLocal = _get_session_local()
+    with SessionLocal() as session:
+        video = session.get(VideoRecord, video_id)
+        if not video:
+            raise HTTPException(status_code=404, detail=f"Video not found: {video_id}")
+        session.delete(video)
+        session.commit()
+    return {"status": "deleted", "id": video_id}

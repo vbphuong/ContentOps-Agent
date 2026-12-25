@@ -214,7 +214,7 @@ def generate_script(
         system_prompt = (
             "Bạn là trợ lý viết kịch bản video ngắn YouTube Shorts bằng tiếng Việt.\n"
             f"- {def_rule}\n"
-            "- Độ dài phần kể chuyện khoảng 110–190 từ."
+            "- Độ dài phần kể chuyện khoảng 240–360 từ."
         )
         user_prompt = (
             f"Từ khóa cảm xúc (title_word): {title_word}\n"

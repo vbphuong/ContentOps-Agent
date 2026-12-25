@@ -8,7 +8,7 @@
     "Mở bài giàu hình ảnh giác quan, đi thẳng vào một khoảnh khắc đời thường cụ thể thay vì triết lý chung chung.",
     "Không bịa số liệu, nghiên cứu hay sự kiện lịch sử. Trải nghiệm phải nghe chân thật như người kể tự sống qua.",
     "Tuyệt đối tránh mọi cụm từ trong `basic_banned_phrases_vi` (`base.json`) và `banned_phrases` (profile kênh).",
-    "Độ dài phần kể chuyện: khoảng 110–190 từ tiếng Việt (vừa 45–60 giây đọc chậm).",
+    "Độ dài phần kể chuyện: khoảng 240–360 từ tiếng Việt (dài gấp đôi bản ngắn, khoảng 90–120 giây đọc chậm). Phát triển sâu bối cảnh, chi tiết giác quan, diễn biến nội tâm và insight gốc thay vì viết lướt.",
     "Phần định nghĩa (`definition_text`): gói gọn 1–2 câu thuần Việt, bắt đầu tự nhiên kiểu 'Đây là cảm giác...' và KHÔNG đọc từ tiếng Anh nếu YAML đặt `definition_include_english_word: false`.",
     "Kết bài để lại khoảng lặng dịu, không kêu gọi like/subscribe.",
     "Tuyệt đối không chèn nhãn kỹ thuật hay mã pattern dạng [...] vào đầu câu hook hoặc nội dung.",

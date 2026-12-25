@@ -305,7 +305,17 @@ export default function App() {
         </div>
 
         {status.message && (
-          <div className={`banner ${status.type}`}>{status.message}</div>
+          <div className={`banner ${status.type}`}>
+            <span>{status.message}</span>
+            <button
+              type="button"
+              className="banner-close"
+              aria-label="Đóng thông báo"
+              onClick={() => setStatus({ type: '', message: '' })}
+            >
+              ×
+            </button>
+          </div>
         )}
 
         {!profile && ['style', 'hooks', 'formats'].includes(tab) && (
